@@ -1,15 +1,18 @@
-<h1 align="center">Give your shots the look of great cinema in one click.</h1>
+<h1 align="center">🎬 FilmDNA · Cinematic Looks for Codex</h1>
 
 <p align="center">
-  <strong>Film Color Cards</strong> · Codex Skill · <a href="README.md">简体中文</a>
+  <strong>Give your shots the look of great cinema in one click.</strong><br>
+  20 directors · 5 color techniques · <a href="README.md">简体中文</a>
 </p>
 
-![A café scene inspired by Love Letter, Yi Yi and Volver](docs/images/window.jpg)
+![Eight film-inspired looks around a neutral café scene](docs/images/film-dna-grid-en.jpg)
+
+<p align="center"><sub>The center image is an AI-generated daylight reference. The eight surrounding stills reinterpret the same scene.</sub></p>
 
 ## Quick start
 
 ```text
-Use $film-color-cards to generate a still of a woman waiting by a café window, with the light and color palette of Shunji Iwai’s Love Letter.
+Use $film-dna to generate a still of a woman waiting by a café window, with the light and color palette of Shunji Iwai’s Love Letter.
 ```
 
 ## 20 supported directors

@@ -19,7 +19,7 @@ class TestCards(unittest.TestCase):
         cls.root = Path(temp.name)
         with zipfile.ZipFile(build(cls.root / "skill.zip")) as package:
             package.extractall(cls.root)
-        cls.skill = cls.root / "film-color-cards"
+        cls.skill = cls.root / "film-dna"
 
     def call(self, *args, ok=True):
         result = subprocess.run(

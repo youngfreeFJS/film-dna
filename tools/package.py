@@ -4,7 +4,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "film-color-cards"
+SKILL = ROOT / "skills" / "film-dna"
 
 
 def build(dest):
@@ -32,4 +32,4 @@ def build(dest):
 
 
 if __name__ == "__main__":
-    print(build(ROOT / "dist/film-color-cards.zip"))
+    print(build(ROOT / "dist/film-dna.zip"))

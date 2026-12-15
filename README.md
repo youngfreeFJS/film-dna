@@ -1,15 +1,18 @@
-<h1 align="center">一键帮你把你的出片质感，对齐电影大师水平！</h1>
+<h1 align="center">🎬 FilmDNA · 电影大师风格 Skill</h1>
 
 <p align="center">
-  <strong>Film Color Cards</strong> · Codex Skill · <a href="README.en.md">English</a>
+  <strong>一键帮你把你的出片质感，对齐电影大师水平！</strong><br>
+  20 位导演 · 5 种配色思路 · <a href="README.en.md">English</a>
 </p>
 
-![同一场景的三种配色，依次参考岩井俊二《情书》、杨德昌《一一》和阿莫多瓦《回归》](docs/images/window-cover.jpg)
+![窗边等人的九宫格。中间为原版，周围依次展示岩井俊二、杨德昌、阿莫多瓦、张艺谋、毕赣、贾樟柯、姜文、陈凯歌的电影配色。](docs/images/film-dna-grid.jpg)
+
+<p align="center"><sub>中间的「原版」是 AI 生成的自然光对照图，周围是同一场景的 8 种电影风格。</sub></p>
 
 ## 复制到 Codex
 
 ```text
-用 $film-color-cards 按岩井俊二《情书》的光线和配色，生成一张「她坐在咖啡店窗边等人」的电影样片。
+用 $film-dna 按岩井俊二《情书》的光线和配色，生成一张「她坐在咖啡店窗边等人」的电影样片。
 ```
 
 ## 支持的 20 位导演
