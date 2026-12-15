@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101011" />
+    <meta
+      name="description"
+      content="同一场戏，120 种拍法。浏览 FilmDNA 电影镜头样片，查看构图、光影、色卡和原图，复制中英文提示词。"
+    />
+    <title>FilmDNA · 电影镜头库</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="preload" href="catalog.json" as="fetch" crossorigin />
+    <link rel="preload" href="images/featured/T001.webp" as="image" />
+    <link rel="stylesheet" href="gallery.css" />
+    <script src="gallery.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path
+          d="M20.7 4.9a5.6 5.6 0 0 0-7.9 0l-.8.9-.8-.9a5.6 5.6 0 0 0-7.9 8L12 21l8.7-8.1a5.6 5.6 0 0 0 0-8Z"
+        />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.57.1.78-.25.78-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.11-.74.4-1.25.73-1.53-2.55-.29-5.23-1.27-5.23-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.3 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.19-1.48 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.38-5.25 5.67.42.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 5V3H3v12h2" />
+      </symbol>
+      <symbol id="filter" viewBox="0 0 24 24">
+        <path d="M3 7h5m4 0h9M3 17h9m4 0h5" />
+        <circle cx="10" cy="7" r="2.2" />
+        <circle cx="14" cy="17" r="2.2" />
+      </symbol>
+      <symbol id="corners" viewBox="0 0 24 24">
+        <path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap header">
+        <a class="brand" href="./"><img src="logo.svg" width="33" height="33" alt="" />FilmDNA</a>
+        <nav>
+          <button id="all" aria-pressed="true">镜头库</button>
+          <button id="saved" aria-pressed="false">我的收藏<span id="saveCount"></span></button>
+          <button id="how">使用指南</button>
+        </nav>
+        <div class="external">
+          <a
+            class="github"
+            href="https://github.com/youngfreeFJS/film-dna"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#github" /></svg><span>GitHub</span></a
+          >
+          <a
+            class="btn primary"
+            href="https://github.com/youngfreeFJS/film-dna/releases/latest/download/film-dna.zip"
+            ><svg><use href="#download" /></svg>下载 Skill</a
+          >
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="feature" aria-label="精选镜头">
+        <img id="cover" class="cover" src="images/featured/T001.webp" fetchpriority="high" alt="" />
+        <div class="wrap hero">
+          <div class="hero-copy" aria-live="polite">
+            <div class="kicker"><i></i>精选镜头 <span id="featureID">T001</span></div>
+            <h1 id="featureTitle">花样年华</h1>
+            <p>
+              <span id="featureDirector">王家卫</span><i></i><em id="featureFilm">In the Mood for Love</em>
+            </p>
+            <div class="actions">
+              <button id="look" class="btn primary">
+                查看镜头<svg><use href="#go" /></svg>
+              </button>
+              <button id="keep" class="round fav" aria-label="收藏" aria-pressed="false">
+                <svg><use href="#heart" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="hero-step">
+            <span id="slideNum">01</span><span class="meter"><i></i></span><span>04</span>
+            <button class="round" id="back" aria-label="上一张精选">
+              <svg><use href="#prev" /></svg>
+            </button>
+            <button class="round" id="forward" aria-label="下一张精选">
+              <svg><use href="#next" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap library" aria-label="电影镜头">
+        <div class="tools">
+          <div class="tabs">
+            <button data-tab="all" aria-pressed="true">全部镜头 <span>120</span></button>
+            <button data-tab="top" aria-pressed="false">21 世纪 Top 100</button>
+            <button data-tab="base" aria-pressed="false">经典 20</button>
+          </div>
+          <div class="tools-right">
+            <label class="search"
+              ><svg><use href="#search" /></svg>
+              <input
+                type="search"
+                placeholder="搜索导演、电影或编号"
+                aria-label="搜索导演、电影或编号"
+                autocomplete="off"
+              /><kbd>/</kbd>
+            </label>
+            <div class="filters">
+              <button class="btn" id="filterBtn" aria-expanded="false" aria-controls="filterBox">
+                <svg><use href="#filter" /></svg>筛选
+              </button>
+              <div id="filterBox" hidden>
+                <label
+                  >色调<select id="tone">
+                    <option value="">全部色调</option>
+                    <option>暖色</option>
+                    <option>冷色</option>
+                    <option>黑白</option>
+                    <option>冷暖对照</option>
+                  </select></label
+                >
+                <label
+                  >排序<select id="sort">
+                    <option value="mix">编辑精选</option>
+                    <option value="asc">编号从小到大</option>
+                    <option value="desc">编号从大到小</option>
+                  </select></label
+                >
+                <button id="resetFilter">重置筛选</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feedback" hidden>
+          <span id="total" role="status"></span><button id="clear">清除筛选</button>
+        </div>
+        <div id="grid"></div>
+        <div id="empty" role="status">正在加载镜头库…</div>
+        <noscript
+          >浏览图集需要 JavaScript。也可<a href="https://github.com/youngfreeFJS/film-dna"
+            >直接查看 GitHub 版</a
+          >。</noscript
+        >
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>FilmDNA　·　AI 生成样片</span
+      ><a href="https://theyshootpictures.com/21stcentury_top100directors.htm" target="_blank" rel="noopener"
+        >导演排名参考 TSPDT 2026 ↗</a
+      >
+    </footer>
+    <dialog id="viewer" aria-labelledby="title">
+      <div class="detail">
+        <div class="stage">
+          <div class="topline">
+            <span id="resolution"></span> <a id="original" target="_blank" rel="noopener">打开原图 ↗</a>
+          </div>
+          <div id="photo"><img id="image" alt="" /></div>
+          <div class="bottomline">
+            <button id="before" class="round" aria-label="上一张">
+              <svg><use href="#prev" /></svg>
+            </button>
+            <span id="position"></span>
+            <button id="after" class="round" aria-label="下一张">
+              <svg><use href="#next" /></svg>
+            </button>
+          </div>
+        </div>
+        <aside>
+          <div class="topline">
+            <span id="code"></span
+            ><button class="round fav" id="like" aria-label="收藏">
+              <svg><use href="#heart" /></svg>
+            </button>
+          </div>
+          <h2 id="title"></h2>
+          <p id="byline"></p>
+          <div id="swatches" aria-label="样片取色，点选复制色值"></div>
+          <section class="notes">
+            <div class="topline"><b>镜头设计</b><button id="language">EN / 中文</button></div>
+            <dl>
+              <dt>构图</dt>
+              <dd id="framing"></dd>
+              <dt>光色</dt>
+              <dd id="light"></dd>
+              <dt>运镜</dt>
+              <dd id="motion"></dd>
+            </dl>
+          </section>
+          <div class="actions">
+            <button class="btn primary" id="copyBtn">
+              <svg><use href="#copy" /></svg>复制提示词
+            </button>
+            <a class="btn" id="downloadBtn" download
+              ><svg><use href="#download" /></svg>下载原图</a
+            >
+          </div>
+        </aside>
+      </div>
+      <button class="round exit" aria-label="关闭">
+        <svg><use href="#close" /></svg>
+      </button>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <button class="round exit" aria-label="关闭">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div class="kicker"><i></i>FilmDNA</div>
+      <h2 id="guideTitle">使用指南</h2>
+      <h3>挑一张样片</h3>
+      <p>
+        同一场戏，120 种拍法。搜索导演、片名或编号，按色调筛选。点爱心收藏到当前浏览器。打开镜头后，用 ← →
+        切换，按 Esc 返回。
+      </p>
+      <h3>看图与取色</h3>
+      <p>
+        详情页按原始尺寸展示无损
+        WebP，屏幕较小时等比缩小。部分图来自多格分镜，每格保留底稿像素。点击色条可复制对应的 HEX 色值。
+      </p>
+      <h3>用自己的场景试拍</h3>
+      <p>
+        切换中英文，复制提示词并替换第一句场景。也可以下载 Skill，解压到 <code>~/.codex/skills/</code>，重启
+        Codex，输入下面这句话。
+      </p>
+      <blockquote>用 $film-dna 把「末班车开走后的空站台」拍成 T001、T016 和 T068 三版，保持空镜。</blockquote>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
