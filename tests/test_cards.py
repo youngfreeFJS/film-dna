@@ -67,13 +67,33 @@ class TestCards(unittest.TestCase):
         self.assertTrue(all(r["prompt"].startswith("Empty library.") for r in rows))
 
     def test_mainland_director_and_title_lookups(self):
-        names = ["张艺谋", "陈凯歌", "姜文", "贾樟柯", "毕赣"]
-        films = ["英雄", "霸王别姬", "阳光灿烂的日子", "三峡好人", "地球最后的夜晚"]
+        names = ["张艺谋", "姜文", "贾樟柯", "毕赣"]
+        films = ["英雄", "阳光灿烂的日子", "三峡好人", "地球最后的夜晚"]
         cards = self.call("show", *names)
         self.assertEqual([x["film"] for x in cards], films)
         self.assertEqual(cards, self.call("show", *films))
-        self.assertEqual([x["id"] for x in cards], ["16", "17", "18", "19", "20"])
-        self.assertEqual(len({x["group"] for x in cards}), 5)
+        self.assertEqual([x["id"] for x in cards], ["16", "18", "19", "20"])
+        self.assertEqual(len({x["group"] for x in cards}), 4)
+
+    def test_wes_anderson_in_grid(self):
+        aliases = [
+            "韦斯安德森",
+            "韦斯·安德森",
+            "Wes Anderson",
+            "布达佩斯大饭店",
+            "The Grand Budapest Hotel",
+        ]
+        matches = self.call("show", *aliases)
+        self.assertEqual({row["id"] for row in matches}, {"17"})
+        for lang, scene in [
+            ("zh", "她独自坐在餐馆窗边。"),
+            ("en", "An empty train station."),
+        ]:
+            row = self.call("grid", "--lang", lang, "--scene", scene)[5]
+            self.assertEqual(row["film"], "布达佩斯大饭店")
+            self.assertEqual(row["director"], "韦斯·安德森")
+            self.assertIn(matches[0]["frame_" + lang], row["prompt"])
+            self.assertNotIn(matches[0]["film_en"], row["prompt"])
 
     def test_drafts_in_both_languages(self):
         ids = [x["id"] for x in self.call("list")]

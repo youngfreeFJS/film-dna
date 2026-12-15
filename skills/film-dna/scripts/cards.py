@@ -57,13 +57,16 @@ def read_cards(path=LIBRARY):
 
 
 def choose(cards, key):
-    query = key.strip().strip("《》").casefold()
+    def normalize(value):
+        return "".join(value.casefold().replace("·", "").split())
+
+    query = normalize(key.strip().strip("《》"))
     if not query:
         raise ValueError("请输入编号、片名或导演名")
 
     def names(card):
         return (
-            card[k].casefold() for k in ("director", "film", "director_en", "film_en")
+            normalize(card[k]) for k in ("director", "film", "director_en", "film_en")
         )
 
     exact = [c for c in cards if query.zfill(2) == c["id"] or query in names(c)]

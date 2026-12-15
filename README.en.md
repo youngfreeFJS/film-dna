@@ -3,10 +3,10 @@
 <p align="center">
   <strong>Give your shots the look of great cinema in one click.</strong><br>
   20 directors · 5 color techniques<br>
-  <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">Download Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.md">简体中文</a>
+  <a href="https://github.com/youngfreeFJS/film-dna/releases/latest/download/film-dna.zip">Download Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.md">简体中文</a>
 </p>
 
-![A woman sits by a restaurant window. Eight shots range from a high angle in soft winter light to an extreme wide view framed by gold.](docs/images/film-dna-grid-en.webp)
+![A woman sits by a restaurant window. Hero and The Grand Budapest Hotel flank the neutral frame.](docs/images/film-dna-grid-en.webp)
 
 <p align="center"><sub>One scene, eight ways to frame it. The center image is the AI-generated baseline.</sub></p>
 
@@ -21,7 +21,6 @@ Use $film-dna to make a 3×3 grid of a woman sitting alone by a restaurant windo
 | Region | Director | Featured film |
 | --- | --- | --- |
 | **Mainland China** | Zhang Yimou | *Hero* |
-|  | Chen Kaige | *Farewell My Concubine* |
 |  | Jiang Wen | *In the Heat of the Sun* |
 |  | Jia Zhangke | *Still Life* |
 |  | Bi Gan | *Long Day’s Journey into Night* |
@@ -29,6 +28,7 @@ Use $film-dna to make a 3×3 grid of a woman sitting alone by a restaurant windo
 |  | Hou Hsiao-hsien | *The Assassin* |
 | **Japan** | Shunji Iwai | *Love Letter* |
 | **United States** | Steven Spielberg | *Schindler’s List* |
+|  | Wes Anderson | *The Grand Budapest Hotel* |
 |  | Damien Chazelle | *La La Land* |
 |  | Spike Jonze | *Her* |
 |  | Terrence Malick | *Days of Heaven* |
@@ -45,4 +45,4 @@ Use $film-dna to make a 3×3 grid of a woman sitting alone by a restaurant windo
 
 Add a director, refine a palette or fix a translation. For a new look, follow the [existing cards](skills/film-dna/references/cards.md) and describe the framing, shot size and light. Include a color-only version for people who want to keep their original shot.
 
-[Open a pull request](https://github.com/enterpriseanalysis/film-dna/compare) · [Suggest a film](https://github.com/enterpriseanalysis/film-dna/issues/new)
+[Open a pull request](https://github.com/youngfreeFJS/film-dna/compare) · [Suggest a film](https://github.com/youngfreeFJS/film-dna/issues/new)

@@ -150,6 +150,23 @@
 - Grade　Lower ambient exposure, tint midtones turquoise and deepen shadows to emerald. Keep the subject legible and emphasize only existing dark red glints.
 - 片目　[《地球最后的夜晚》参考资料](https://kinolorber.com/film/long-days-journey-into-night)
 
+### 17 韦斯·安德森《布达佩斯大饭店》
+
+- Director　Wes Anderson
+- Film　The Grand Budapest Hotel
+- 适用　秩序中的小意外、怀旧、一本正经的喜剧
+- 景别　全景
+- 构图　正面平视，镜头与主要立面平行。竖线保持笔直，用两侧成对的轮廓和等距留白围住中轴。把空间压成几层清楚的平面，仅让一个细节打破重复。
+- Framing　A frontal wide shot at eye level, parallel to the main plane. Keep verticals straight. Pair shapes and equal intervals on either side of the centerline. Flatten depth into distinct layers and let a single detail break the repetition.
+- 配色　草莓粉、薄荷绿，饱和度 3/5，反差 2/5，暗部灰紫，亮部奶油白
+- 中文　均匀的柔光铺开草莓粉和薄荷绿两块哑光色面，细窄的奶油白高光分隔边界。阴影浅而偏灰紫，保留材质纹理，一点深莓红落在视觉重心。
+- English　Soft even light separates matte planes of strawberry pink and mint green. Narrow cream highlights outline their edges. Keep pale mauve shadows textured and place one berry-red accent at the focal point.
+- 运镜　镜头沿中轴短促推近，准确停在那一处打破对称的细节上。
+- Motion　Make one short push along the central axis and stop precisely on the detail that breaks the symmetry.
+- 调整　先检查左右间距、平行线和明暗是否平衡。现场不对称时借重复的轮廓组织画面，不要复制人物或凭空添加成套道具。
+- 只调色　将已有暖色轻推向草莓粉，冷绿色偏薄荷绿，亮部奶油白。微抬暗部并保留轮廓，保护中性色与肤色，不把整幅染粉。
+- Grade　Nudge existing warm tones toward strawberry pink and cool greens toward mint. Soften highlights to cream. Lift shadows slightly without losing edge contrast. Keep neutrals and skin free of a global pink cast.
+
 ## 叙事线索
 
 ### 07 斯派克·琼斯《她》
@@ -352,21 +369,3 @@
 - 只调色　绿调压到黛绿，暖色偏红棕，暗部墨绿，亮部柔和，保留前后景的细微层次。
 - Grade　Deepen greens to subdued jade, warm hues to red-brown and shadows to dark pine. Keep highlights soft and preserve depth.
 - 片目　[《刺客聂隐娘》参考资料](https://www.thepaper.cn/newsDetail_forward_1342609?commTag=true)
-
-### 17 陈凯歌《霸王别姬》
-
-- Director　Chen Kaige
-- Film　Farewell My Concubine
-- 适用　舞台后台、年代戏、等待与重逢
-- 景别　中远景
-- 构图　从暗处斜看，虚焦的前景遮住左侧。右侧中景与更深处的微弱反光形成呼应，视线在两层之间停留。
-- Framing　Medium long shot obliquely from shadow. A soft dark foreground masks the left edge. The right middle ground echoes a faint reflection farther back.
-- 配色　暗朱红、旧金，饱和度 3/5，反差 5/5，暗部棕黑，亮部金白
-- 中文　冷光从高处斜切暗部，暖反光只在边缘泛出旧金。深处由暗朱红渐沉入棕黑，逆光处有细腻的空气层次。
-- English　A cool shaft cuts diagonally from above. Warm bounce catches edges in antique gold. Muted crimson sinks into brown-black with fine atmospheric depth in backlight.
-- 运镜　从暗处缓慢推近，焦点越过前景落到第二层。
-- Motion　Push slowly out of shadow and shift focus beyond the foreground to the second plane.
-- 调整　靠反光和遮挡建立层次。没有镜面时用两层轮廓呼应。
-- 只调色　让背景暖色沉到暗朱红，阴影压至棕黑。受光面偏暖白，只有最亮的边缘泛旧金，保留暗部纹理。
-- Grade　Deepen warm background tones to muted crimson and shadows to brown-black. Keep lit areas warm ivory with antique gold on the brightest edges only. Preserve shadow texture.
-- 片目　[《霸王别姬》参考资料](https://www.festival-cannes.com/en/f/bawang-bieji-2/)
