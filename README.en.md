@@ -1,8 +1,14 @@
 <h1 align="center">🎬 FilmDNA · Cinematic Looks for Codex</h1>
 
 <p align="center">
-  <strong>Give your shots the look of great cinema in one click.</strong><br>
-  <strong><a href="https://youngfreefjs.github.io/film-dna/">Explore all 120 stills in the online gallery</a></strong><br>
+  <strong>Give your shots the look of great cinema in one click.</strong>
+</p>
+
+<p align="center">
+  <a href="https://youngfreefjs.github.io/film-dna/"><img src="docs/badges/gallery-en.svg" width="508" alt="Explore all 120 stills in the online gallery"></a>
+</p>
+
+<p align="center">
   <a href="#21st-century-top-100-directors">100 new stills</a> · <a href="#20-directors-one-scene">20 original stills</a> · 5 color techniques<br>
   <a href="https://github.com/youngfreeFJS/film-dna/releases/latest/download/film-dna.zip">Download Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.md">简体中文</a>
 </p>

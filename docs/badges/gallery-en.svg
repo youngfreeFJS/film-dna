@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="508" height="82" viewBox="0 0 508 82" role="img" aria-labelledby="title">
+  <title id="title">Explore all 120 stills in the online gallery</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffdc76"/>
+      <stop offset="1" stop-color="#ffc342"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="507" height="81" rx="19" fill="url(#gold)" stroke="#eaa824"/>
+  <rect x="15" y="15" width="52" height="52" rx="13" fill="#121213"/>
+  <g transform="translate(24 24) scale(.85)" fill="#ffce55">
+    <path d="M10 4h29l-3 8H19l-2 5h14l-3 8H14l-4 11H0z"/>
+    <path d="M19 29h8l-3 7h-8z"/>
+  </g>
+  <g fill="#17130c" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="86" y="50" font-size="26" font-weight="700">Online Gallery</text>
+    <circle cx="293" cy="41" r="2.8" opacity=".65"/>
+    <text x="373" y="49" font-size="23" font-weight="600" text-anchor="middle">120 stills</text>
+  </g>
+  <path d="M456 41h27m-11-11 11 11-11 11" fill="none" stroke="#17130c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,8 +1,14 @@
 <h1 align="center">🎬 FilmDNA · 电影大师风格 Skill</h1>
 
 <p align="center">
-  <strong>一键帮你把你的出片质感，对齐电影大师水平！</strong><br>
-  <strong><a href="https://youngfreefjs.github.io/film-dna/">在线镜头库 · 浏览 120 张样片</a></strong><br>
+  <strong>一键帮你把你的出片质感，对齐电影大师水平！</strong>
+</p>
+
+<p align="center">
+  <a href="https://youngfreefjs.github.io/film-dna/"><img src="docs/badges/gallery.svg" width="508" alt="在线镜头库 · 浏览 120 张样片"></a>
+</p>
+
+<p align="center">
   <a href="#21-世纪-top-100-导演">100 张专题样片</a> · <a href="#20-位导演20-种拍法">20 张基础样片</a> · 5 种配色思路<br>
   <a href="https://github.com/youngfreeFJS/film-dna/releases/latest/download/film-dna.zip">下载 Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.en.md">English</a>
 </p>
