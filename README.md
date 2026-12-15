@@ -14,7 +14,7 @@
   <a href="#快速开始">快速开始</a> · <a href="#使用示例">示例</a> · <a href="#配色库">配色库</a> · <a href="#离线-cli">CLI</a> · <a href="#开发与贡献">贡献</a>
 </p>
 
-![同一场等候的三种拍法。左边是雪地反光，中间是街道倒影，右边是红与蓝绿的对照。](docs/images/window.jpg)
+![复制一句话，生成名导演电影风格样片！雪地反光、街道倒影和红绿对照三种拍法。](docs/images/window-cover.jpg)
 
 <p align="center"><sub>岩井俊二《情书》 · 杨德昌《一一》 · 阿莫多瓦《回归》</sub></p>
 
