@@ -6,10 +6,15 @@
 Use $film-color-cards to generate a still of a woman waiting by a café window, with the light and color palette of Shunji Iwai’s Love Letter.
 ```
 
-## 15 supported directors
+## 20 supported directors
 
 | Region | Director | Featured film |
 | --- | --- | --- |
+| **Mainland China** | Zhang Yimou | *Hero* |
+|  | Chen Kaige | *Farewell My Concubine* |
+|  | Jiang Wen | *In the Heat of the Sun* |
+|  | Jia Zhangke | *Still Life* |
+|  | Bi Gan | *Long Day’s Journey into Night* |
 | **Taiwan, China** | Edward Yang | *Yi Yi* |
 |  | Hou Hsiao-hsien | *The Assassin* |
 | **Japan** | Shunji Iwai | *Love Letter* |

@@ -43,6 +43,19 @@
 - 调整　脸也通红时，把“红色灯光”改成“白光照着红布”。
 - 片目　[《呼喊与细语》参考资料](https://www.criterion.com/films/237-cries-and-whispers)
 
+### 19 贾樟柯《三峡好人》
+
+**让远处的楼慢慢消失在雾里**　近处一堵水泥墙，远处一条江，最远是一排快看不清的楼。给它们同一种青灰，等人的时间就有了纵深。
+
+- 适用　返乡、旧城、寻找一个人
+- 配色　青灰、水泥灰，饱和度 1/5，反差 2/5，暗部石板灰，亮部雾白
+- 中文　靠窗的旧桌面和水泥墙偏青灰，近处露出磨损的纹理。窗外江面比桌面亮一层，远岸楼群融进浅灰水汽。天光均匀，人物手背留一点温暖的肉色。
+- English　A worn table and concrete wall in muted blue-gray. Keep their textures crisp. The river beyond the window is a shade lighter, with distant buildings fading into pale mist. Even daylight, a trace of warmth on the hands.
+- 运镜　固定中远景，让一艘船缓缓划过窗外，人物留在原地。
+- Motion　Hold a medium-wide frame as a boat passes slowly outside. Keep the figure still.
+- 调整　近处也发灰时，只把水汽留在远岸，让桌沿的裂纹重新清楚起来。
+- 片目　[《三峡好人》参考资料](https://iffr.com/en/iffr/2007/films/still-life)
+
 ## 双色对照
 
 ### 04 佩德罗·阿莫多瓦《回归》
@@ -83,6 +96,19 @@
 - Motion　Pull back slowly, opening up the sky.
 - 调整　背景已经够蓝了，别再往脸上补一盏蓝灯。
 - 片目　[《爱乐之城》参考资料](https://fashionista.com/2016/12/emma-stone-la-la-land-costumes)
+
+### 20 毕赣《地球最后的夜晚》
+
+**让一盏红灯在玻璃上出现两次**　如果红灯只在窗外，那是一条普通的夜街。让它也出现在她身旁的玻璃上，观众会有一瞬间分不清她坐在哪一边。
+
+- 适用　潮湿夜景、寻人、梦与现实交错
+- 配色　松石绿、暗红，饱和度 4/5，反差 4/5，暗部墨绿，亮部细碎暖红
+- 中文　雨夜，深松石绿的灯光铺在旧墙和潮湿路面上。远处只有一盏暗红灯，它在玻璃上的倒影停在人物肩旁。脸颊由很弱的中性侧光照亮，眼睛清楚，窗框沉进墨绿。
+- English　On a rainy night, deep teal light pools on worn walls and wet pavement. A distant red lamp echoes in the glass beside the shoulder. Faint neutral side light keeps the eyes clear as the window frame falls into dark green.
+- 运镜　镜头平缓向侧面移动，让红色倒影从肩旁滑到空椅上。
+- Motion　Track slowly sideways so the red reflection moves from the shoulder to an empty chair.
+- 调整　画面太像霓虹街时，撤掉其余彩色灯牌。红色只留一个光源和它的倒影。
+- 片目　[《地球最后的夜晚》参考资料](https://kinolorber.com/film/long-days-journey-into-night)
 
 ## 叙事线索
 
@@ -125,6 +151,19 @@
 - 调整　紫色太抢眼，就把它收窄到耳边，让眼神先被看见。
 - 片目　[《月光男孩》参考资料](https://iamfilm.org/press/iamifbealestreetcouldtalk)
 
+### 16 张艺谋《英雄》
+
+**同一件事，让两个人各讲一遍**　先拍她记得的那次见面，再拍对方记得的那次。窗框、座位和白瓷杯都留在原位，只换一整片颜色。
+
+- 适用　多视角叙事、记忆分歧、古装与现代戏的平行剪辑
+- 配色　朱红、瓷白，饱和度 5/5，反差 4/5，暗部深绛，亮部素白
+- 中文　正面平视，大片朱红色帷幔占据背景，褶皱深处渐暗到深绛色。中性侧光勾出人物的轮廓，白瓷杯保留一线干净的白。其他杂色收淡，红色集中在帷幔上。
+- English　An eye-level frontal view. Broad vermilion drapery fills the background, deepening to burgundy in the folds. Neutral side light outlines the figure. Keep a single clean white glint on the porcelain cup and mute competing hues.
+- 运镜　固定机位。切到另一段回忆时保持构图，把朱红和深绛分别换成湖蓝和靛蓝。
+- Motion　Lock the camera. Match-cut to the other memory in identical framing, replacing vermilion and burgundy with lake blue and indigo.
+- 调整　只出一张时选定一种主色。要两版回忆时分别出图，避免红蓝同时抢占画面。
+- 片目　[《英雄》摄影访谈](https://reverseshot.org/interviews/entry/295/christopher-doyle)
+
 ## 现场光线
 
 ### 10 泰伦斯·马力克《天堂之日》
@@ -166,6 +205,19 @@
 - 调整　倒影糊住五官时，指定它只落在肩膀和衣服上。
 - 片目　[《一一》参考资料](https://www.criterionchannel.com/yi-yi/videos/reflections-in-and-on-yi-yi)
 
+### 18 姜文《阳光灿烂的日子》
+
+**让人一眼看出那年夏天有多晒**　把太阳放高，缩短影子。窗外白墙亮得晃眼，屋里的人眯一下眼，记忆里的暑气就回来了。
+
+- 适用　青春往事、盛夏午后、旧街与院落
+- 配色　麦黄、旧砖红，饱和度 3/5，反差 4/5，暗部暖褐，亮部偏白的浅金
+- 中文　盛夏正午，阳光从高处越过窗沿，在桌面切下一块边缘清楚的亮斑。杯影短而深，窗外白墙接近亮白。反射光把脸颊照成自然的暖麦色，阴影里仍能分辨红砖的纹路。
+- English　High summer noon. Sunlight cuts a hard-edged patch across the table. The cup casts a short, dark shadow on the tabletop. Outside, the sunlit wall is almost white. Bounced light warms the cheeks. Retain the texture of red brick in shade.
+- 运镜　镜头随视线轻轻上仰，白墙反光短暂掠过镜头后停住。
+- Motion　Tilt up gently with the gaze. Let a brief flare from the white wall pass before holding the frame.
+- 调整　画面像黄昏时，缩短投影，把橙色逆光改成从高处落下的白日硬光。
+- 片目　[《阳光灿烂的日子》参考资料](https://cinema.ucla.edu/events/in-the-heat-of-the-sun-1994-11-02-14/)
+
 ## 明暗质地
 
 ### 13 阿方索·卡隆《罗马》
@@ -206,3 +258,16 @@
 - Motion　Lock off the shot as the curtain drifts aside and settles.
 - 调整　把“朦胧”具体到一层前景薄绢，焦点仍留在眼睛上。
 - 片目　[《刺客聂隐娘》参考资料](https://www.thepaper.cn/newsDetail_forward_1342609?commTag=true)
+
+### 17 陈凯歌《霸王别姬》
+
+**让灯先照到绣线**　人还在暗处，袖口的金线已经亮了。哪怕把戏台换成一张旧餐桌，也能让观众等着她抬头。
+
+- 适用　舞台后台、年代戏、久别重逢
+- 配色　暗朱红、旧金，饱和度 3/5，反差 5/5，暗部棕黑，亮部金白
+- 中文　室内深处是暗朱红的旧墙。一束斜上方的暖白侧光擦过袖口的金色绣线，照亮半边脸，另一侧沉入棕黑。空气里有薄薄的浮尘，金线清晰，绒布几乎不反光。
+- English　A faded crimson wall recedes into shadow. Warm white light from high on one side picks out the gold thread on a cuff and half the face. The far cheek falls into brown-black shade. Fine dust hangs in the beam. Velvet absorbs the light.
+- 运镜　从袖口缓慢上摇到眼睛，保留同一侧的光向。
+- Motion　Tilt slowly from the cuff to the eyes, keeping the key light on the same side.
+- 调整　如果整张都泛金，把金色限制在绣线和少量反光上。现代衣服没有刺绣时，换成袖扣或手表。
+- 片目　[《霸王别姬》参考资料](https://www.festival-cannes.com/en/f/bawang-bieji-2/)

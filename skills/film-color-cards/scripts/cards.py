@@ -43,7 +43,7 @@ def read_cards(path=LIBRARY):
         for label, field in FIELDS.items():
             if not card.get(field):
                 raise ValueError(f"{card['id']} 缺少{label}")
-    return cards
+    return sorted(cards, key=lambda card: card["id"])
 
 
 def choose(cards, key):

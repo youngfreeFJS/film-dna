@@ -38,15 +38,24 @@ class TestCards(unittest.TestCase):
 
     def test_complete(self):
         index = self.call("list")
-        self.assertEqual([x["id"] for x in index], [f"{i:02}" for i in range(1, 16)])
+        self.assertEqual([x["id"] for x in index], [f"{i:02}" for i in range(1, 21)])
         self.assertEqual(len({x["group"] for x in index}), 5)
-        self.assertEqual(len({x["director"] for x in index}), 15)
+        self.assertEqual(len({x["director"] for x in index}), 20)
         for path in ["SKILL.md", "agents/openai.yaml", "references/words.md"]:
             self.assertTrue((self.skill / path).is_file())
 
     def test_selection(self):
         result = self.call("show", "岩井俊二", "《一一》", "4", "阿莫多瓦")
         self.assertEqual([x["id"] for x in result], ["11", "12", "04", "04"])
+
+    def test_mainland_director_and_title_lookups(self):
+        names = ["张艺谋", "陈凯歌", "姜文", "贾樟柯", "毕赣"]
+        films = ["英雄", "霸王别姬", "阳光灿烂的日子", "三峡好人", "地球最后的夜晚"]
+        cards = self.call("show", *names)
+        self.assertEqual([x["film"] for x in cards], films)
+        self.assertEqual(cards, self.call("show", *films))
+        self.assertEqual([x["id"] for x in cards], ["16", "17", "18", "19", "20"])
+        self.assertEqual(len({x["group"] for x in cards}), 5)
 
     def test_drafts_in_both_languages(self):
         ids = [x["id"] for x in self.call("list")]
@@ -58,7 +67,7 @@ class TestCards(unittest.TestCase):
             args = ["prompt", *ids, "--scene", scene, "--lang", lang]
             still = self.call(*args)
             moving = self.call(*args, "--motion")
-            self.assertEqual(len({x["prompt"] for x in still}), 15)
+            self.assertEqual(len({x["prompt"] for x in still}), len(ids))
             for card, a, b in zip(cards, still, moving):
                 self.assertTrue(a["prompt"].startswith(scene))
                 self.assertIn(card[lang], a["prompt"])
