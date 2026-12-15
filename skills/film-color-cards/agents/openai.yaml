@@ -1,0 +1,4 @@
+interface:
+  display_name: "名导演调色 · Film Color Cards"
+  short_description: "用 15 部电影的配色思路，把一句戏写成能直接出图的镜头提示词"
+  default_prompt: "用 $film-color-cards 给同一场咖啡店等人的戏写三版光色提示词，保持人物和机位不变。"
