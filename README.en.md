@@ -8,18 +8,20 @@ Use $film-color-cards to generate a still of a woman waiting by a café window, 
 
 ## 15 supported directors
 
-1. Krzysztof Kieślowski
-2. Sergio Leone
-3. Ingmar Bergman
-4. Pedro Almodóvar
-5. Jean-Pierre Jeunet
-6. Damien Chazelle
-7. Spike Jonze
-8. Steven Spielberg
-9. Barry Jenkins
-10. Terrence Malick
-11. Shunji Iwai
-12. Edward Yang
-13. Alfonso Cuarón
-14. Robert Eggers
-15. Hou Hsiao-hsien
+| Region | Director | Featured film |
+| --- | --- | --- |
+| **Taiwan, China** | Edward Yang | *Yi Yi* |
+|  | Hou Hsiao-hsien | *The Assassin* |
+| **Japan** | Shunji Iwai | *Love Letter* |
+| **United States** | Steven Spielberg | *Schindler’s List* |
+|  | Damien Chazelle | *La La Land* |
+|  | Spike Jonze | *Her* |
+|  | Terrence Malick | *Days of Heaven* |
+|  | Barry Jenkins | *Moonlight* |
+|  | Robert Eggers | *The Lighthouse* |
+| **Mexico** | Alfonso Cuarón | *Roma* |
+| **Sweden** | Ingmar Bergman | *Cries and Whispers* |
+| **Italy** | Sergio Leone | *Once Upon a Time in the West* |
+| **Spain** | Pedro Almodóvar | *Volver* |
+| **France** | Jean-Pierre Jeunet | *Amélie* |
+| **Poland** | Krzysztof Kieślowski | *Three Colors: Blue* |
