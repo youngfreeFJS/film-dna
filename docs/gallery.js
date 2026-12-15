@@ -112,6 +112,17 @@ function showHero(index) {
   $('.meter i').style.width = ((slide + 1) / featured.length) * 100 + '%';
   mark($('#keep'), c.id);
 }
+// Keep the first screen fast even when the browser eagerly fetches offscreen lazy images.
+const nearby = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries, observer) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.src = target.dataset.src;
+      }
+    }, { rootMargin: '160px 0px' })
+  : null;
+
 function tile(c, index) {
   const article = document.createElement('article');
   article.className = 'card';
@@ -120,9 +131,12 @@ function tile(c, index) {
     icon('heart') +
     '</button>';
   const img = article.querySelector('img');
-  img.loading = index < 4 ? 'eager' : 'lazy';
   img.decoding = 'async';
-  img.src = preview(c);
+  if (index < 4 || !nearby) img.src = preview(c);
+  else {
+    img.dataset.src = preview(c);
+    nearby.observe(img);
+  }
   img.onerror = () => {
     img.onerror = null;
     img.src = original(c);
@@ -161,6 +175,7 @@ function render() {
     const weight = (c) => (first.includes(c.id) ? first.indexOf(c.id) : first.length);
     results.sort((a, b) => weight(a) - weight(b));
   }
+  nearby?.disconnect();
   $('#grid').replaceChildren(...results.map(tile));
   $('#feature').hidden = onlySaved;
   $('#saved').setAttribute('aria-pressed', onlySaved);
@@ -250,13 +265,21 @@ function display(c) {
   $('#before').disabled = $('#after').disabled = sequence.length < 2;
   $('#downloadBtn').href = $('#original').href = original(c);
   $('#downloadBtn').download = 'FilmDNA-' + c.id + '-' + c.film + '.webp';
-  $('#resolution').textContent = c.width + ' × ' + c.height + ' · 加载中';
+  $('#resolution').textContent = c.width + ' × ' + c.height + ' · 原图加载中';
   $('#swatches').replaceChildren();
+  const draft = new Image();
+  draft.id = 'image';
+  draft.alt = c.director + '《' + c.film + '》风格样片';
+  draft.fetchPriority = 'high';
+  draft.src = preview(c);
+  $('#photo').replaceChildren(draft);
   const image = new Image();
   image.id = 'image';
-  image.alt = c.director + '《' + c.film + '》风格样片';
+  image.alt = draft.alt;
+  image.fetchPriority = 'high';
   image.onload = () => {
-    if (current !== c) return;
+    if (!draft.isConnected) return;
+    draft.replaceWith(image);
     $('#resolution').textContent = image.naturalWidth + ' × ' + image.naturalHeight + ' · 无损 WebP';
     $('#swatches').replaceChildren(
       ...palette(image).map((color) => {
@@ -270,14 +293,10 @@ function display(c) {
     );
   };
   image.onerror = () => {
-    if (current !== c) return;
-    image.onload = null;
-    image.onerror = null;
-    image.src = preview(c);
+    if (!draft.isConnected) return;
     $('#resolution').textContent = '原图加载失败，当前为预览';
   };
   image.src = original(c);
-  $('#photo').replaceChildren(image);
   mark($('#like'), c.id);
   showText();
   viewer.scrollTop = 0;
