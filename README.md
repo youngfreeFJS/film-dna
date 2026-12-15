@@ -2,17 +2,18 @@
 
 <p align="center">
   <strong>一键帮你把你的出片质感，对齐电影大师水平！</strong><br>
-  20 位导演 · 5 种配色思路 · <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">下载 Skill</a> · <a href="README.en.md">English</a>
+  20 位导演 · 5 种配色思路<br>
+  <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">下载 Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.en.md">English</a>
 </p>
 
-![窗边等人的九宫格。中间为原版，周围依次展示岩井俊二、杨德昌、阿莫多瓦、张艺谋、毕赣、贾樟柯、姜文、陈凯歌的电影配色。](docs/images/film-dna-grid.jpg)
+![同一个人等人的八种拍法。上排为《情书》《一一》《回归》，中排为《英雄》、原版、《霸王别姬》，下排为《三峡好人》《地球最后的夜晚》《阳光灿烂的日子》。](docs/images/film-dna-grid.webp)
 
-<p align="center"><sub>中间的「原版」是 AI 生成的自然光对照图，周围是同一场景的 8 种电影风格。</sub></p>
+<p align="center"><sub>同一个人，同一场等待，八种拍法。中间是 AI 生成的原图。</sub></p>
 
 ## 复制到 Codex
 
 ```text
-用 $film-dna 按岩井俊二《情书》的光线和配色，生成一张「她坐在咖啡店窗边等人」的电影样片。
+用 $film-dna 把「她托腮等人」拍成电影九宫格，中间放原图，周围用 8 部电影各自的场景和光影。
 ```
 
 ## 支持的 20 位导演
@@ -39,3 +40,9 @@
 | **西班牙** | 佩德罗·阿莫多瓦 | 《回归》 |
 | **法国** | 让-皮埃尔·热内 | 《天使爱美丽》 |
 | **波兰** | 基耶斯洛夫斯基 | 《蓝白红三部曲之蓝》 |
+
+## 欢迎 PR
+
+想加一位导演、改一组配色，或修正翻译？欢迎直接[提交 PR](https://github.com/enterpriseanalysis/film-dna/compare)。新增风格时，参考[现有配色卡](skills/film-dna/references/cards.md)，写清场景和光线，再附一版只调色的提示词。
+
+有想看的电影，也可以[提个 Issue](https://github.com/enterpriseanalysis/film-dna/issues/new)。

@@ -10,6 +10,8 @@ LIBRARY = Path(__file__).resolve().parents[1] / "references" / "cards.md"
 FIELDS = {
     "适用": "use",
     "配色": "palette",
+    "只调色": "grade_zh",
+    "Grade": "grade_en",
     "中文": "zh",
     "English": "en",
     "运镜": "motion_zh",
@@ -71,13 +73,27 @@ def choose(cards, key):
     return matches[0]
 
 
-def compose(card, scene, lang, motion):
+GRADE_LOCK = {
+    "zh": "只调色。以同一张原图为底，锁定人物、姿势、服装、道具、背景、机位、构图、时段和光向，不增删物件。",
+    "en": (
+        "Color grade the same source image only. Preserve identity, pose, wardrobe, "
+        "props, background, camera, framing, time of day and light direction. "
+        "Do not add or remove objects."
+    ),
+}
+
+
+def compose(card, scene, lang, motion, grade_only=False):
     scene = scene.strip()
     if not scene:
         raise ValueError("场景不能为空")
     if scene[-1] not in "。！？.!?":
         scene += "。" if lang == "zh" else "."
-    parts = [scene, card[lang]]
+    parts = [scene]
+    if grade_only:
+        parts.extend([GRADE_LOCK[lang], card["grade_" + lang]])
+    else:
+        parts.append(card[lang])
     if motion:
         parts.append(card["motion_" + lang])
     return (" " if lang == "en" else "").join(parts)
@@ -100,7 +116,11 @@ def main():
                 "--scene", required=True, help="原样保留场景，语言与所选模板一致"
             )
             sub.add_argument("--lang", choices=["zh", "en"], default="zh")
-            sub.add_argument("--motion", action="store_true", help="附运镜建议")
+            mode = sub.add_mutually_exclusive_group()
+            mode.add_argument(
+                "--grade-only", action="store_true", help="保留原场景，只调色"
+            )
+            mode.add_argument("--motion", action="store_true", help="附运镜建议")
     args = parser.parse_args()
     try:
         cards = read_cards()
@@ -112,7 +132,7 @@ def main():
             summary = {k: card[k] for k in ("id", "director", "film", "group")}
             heading = "{id}  {director}《{film}》 · {group}".format(**card)
             if args.action == "prompt":
-                draft = compose(card, args.scene, args.lang, args.motion)
+                draft = compose(card, args.scene, args.lang, args.motion, args.grade_only)
                 rows.append(dict(summary, prompt=draft))
                 blocks.append(f"{heading}\n{draft}")
             elif args.action == "show":

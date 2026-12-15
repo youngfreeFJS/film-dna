@@ -41,7 +41,7 @@ class TestCards(unittest.TestCase):
         self.assertEqual([x["id"] for x in index], [f"{i:02}" for i in range(1, 21)])
         self.assertEqual(len({x["group"] for x in index}), 5)
         self.assertEqual(len({x["director"] for x in index}), 20)
-        for path in ["SKILL.md", "agents/openai.yaml", "references/words.md"]:
+        for path in ["LICENSE", "SKILL.md", "agents/openai.yaml", "references/words.md"]:
             self.assertTrue((self.skill / path).is_file())
 
     def test_selection(self):
@@ -74,6 +74,41 @@ class TestCards(unittest.TestCase):
                 self.assertNotIn(card["director"], a["prompt"])
                 self.assertNotIn(card["motion_" + lang], a["prompt"])
                 self.assertTrue(b["prompt"].endswith(card["motion_" + lang]))
+
+    def test_grade_only_preserves_scene_in_both_languages(self):
+        ids = [row["id"] for row in self.call("list")]
+        cards = self.call("show", *ids)
+        for lang, scene, lock in [
+            ("zh", "她穿着米色毛衣在窗边等人。", "只调色"),
+            ("en", "She waits in a beige sweater.", "same source image"),
+        ]:
+            args = ["--scene", scene, "--lang", lang]
+            rows = self.call("prompt", *ids, *args, "--grade-only")
+            self.assertEqual(len(rows), len(cards))
+            for card, row in zip(cards, rows):
+                prompt = row["prompt"]
+                self.assertTrue(prompt.startswith(scene))
+                self.assertIn(lock, prompt)
+                self.assertIn(card["grade_" + lang], prompt)
+                self.assertNotIn(card["motion_" + lang], prompt)
+            single = self.call("prompt", "11", *args, "--grade-only")[0]
+            self.assertEqual(single, rows[10])
+            self.assertIn(cards[10][lang], self.call("prompt", "11", *args)[0]["prompt"])
+
+    def test_scene_direction_is_distinct_from_grading(self):
+        for lang, scene, grove, mirror, gold in [
+            ("zh", "她托腮等人", "胡杨林", "妆镜", "旧金"),
+            ("en", "She waits", "poplars", "mirror", "antique gold"),
+        ]:
+            args = ["prompt", "16", "17", "--scene", scene, "--lang", lang]
+            hero, farewell = self.call(*args)
+            self.assertIn(grove, hero["prompt"])
+            self.assertIn(mirror, farewell["prompt"])
+            hero, farewell = self.call(*args, "--grade-only")
+            self.assertNotIn(grove, hero["prompt"])
+            self.assertNotIn(mirror, farewell["prompt"])
+            self.assertIn(gold, farewell["prompt"])
+        self.call("prompt", "16", "--scene", "窗边", "--grade-only", "--motion", ok=False)
 
     def test_failure_is_atomic(self):
         self.assertIn("未找到", self.call("show", "11", "99", ok=False))

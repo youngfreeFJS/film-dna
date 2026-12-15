@@ -18,8 +18,6 @@ def build(dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(dest, "w") as archive:
         for path in paths + [ROOT / "LICENSE"]:
-            if path.name == "LICENSE" and not path.exists():
-                continue
             relative = (
                 path.relative_to(SKILL) if path.parent != ROOT else Path(path.name)
             )

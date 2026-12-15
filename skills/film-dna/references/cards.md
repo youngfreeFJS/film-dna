@@ -1,6 +1,6 @@
 # 电影配色卡
 
-每部电影只提取一种拍法。饱和度和反差是创作时的相对刻度，0 表示无，5 表示很强。下方示例以窗边等人为场景。移植到别的镜头时，优先保留剧本里的物件和光源。
+饱和度和反差用 0 到 5 表示由弱到强。按电影风格创作时，参考「中文 / English」中的场景和光影，保留用户明确指定的条件。只有要求锁定原场景或只调色时才用「只调色 / Grade」。
 
 ## 单一主色
 
@@ -10,6 +10,8 @@
 
 - 适用　丧失、旧事重现
 - 配色　钴蓝、银蓝，饱和度 4/5，反差 4/5，暗部深靛蓝，亮部冷白碎光
+- 只调色　暗部压到深靛蓝，只让原有的细碎高光偏钴蓝和银白，保留少许暖色。
+- Grade　Deepen shadows to indigo. Tint only small existing highlights cobalt and silver, preserving a trace of warmth.
 - 中文　从右侧窗玻璃折进一束钴蓝色的光，在眼角和颧骨留下几块银蓝反光。室内从深蓝过渡到近黑，保留黑衣的褶皱。脸上仍有一点血色，其余颜色收淡。
 - English　Cobalt window light scatters silver-blue flecks across the cheekbone. Preserve a trace of warm skin, with textured indigo shadows and subdued surroundings.
 - 运镜　固定近景，蓝色反光从眼角掠过一次。
@@ -23,6 +25,8 @@
 
 - 适用　荒漠、公路、久等
 - 配色　赭黄、烟棕，饱和度 3/5，反差 4/5，暗部焦褐，亮部干硬的浅金
+- 只调色　中间调偏赭黄，暗部焦褐，拉开反差，让已有亮面呈干燥的浅金。
+- Grade　Push midtones toward ochre and shadows toward burnt umber. Increase contrast with dry, pale gold highlights.
 - 中文　正午阳光从一侧斜切进来，窗外是发白的沙土色，桌面是旧木头的赭黄，阴影落到焦褐。硬光擦过粗布和木纹，光柱里只有少许浮尘。
 - English　Hard noon sun cuts sideways through sparse dust. Bleached sand outside, ochre wood and coarse linen inside, deep umber shadows and white ceramic glints.
 - 运镜　机位不动，等尘埃慢慢穿过光束。
@@ -36,6 +40,8 @@
 
 - 适用　家庭秘密、对峙
 - 配色　深红、象牙白，饱和度 5/5，反差 4/5，暗部暗酒红，亮部柔白
+- 只调色　将原有暖色面收拢到深红，暗部沉入酒红，浅色保留柔和象牙白。
+- Grade　Unify warm areas in deep crimson with burgundy shadows and soft ivory whites.
 - 中文　深红墙面和厚绒布占据大半背景，褶皱深处沉到酒红。侧窗透进一片柔白的光，照亮象牙白衣领和脸。肤色清淡，红色停在织物上。
 - English　Deep crimson walls and velvet fold into burgundy shadows. Soft neutral window light isolates an ivory collar and pale natural skin against the red.
 - 运镜　极慢推近，背景的红始终包住人物。
@@ -49,6 +55,8 @@
 
 - 适用　返乡、旧城、寻找一个人
 - 配色　青灰、水泥灰，饱和度 1/5，反差 2/5，暗部石板灰，亮部雾白
+- 只调色　整体降饱和，青灰过渡到石板灰，亮部雾白，保留肤色里的一点暖意。
+- Grade　Desaturate toward blue-gray and slate with misty whites. Preserve a little warmth in skin.
 - 中文　靠窗的旧桌面和水泥墙偏青灰，近处露出磨损的纹理。窗外江面比桌面亮一层，远岸楼群融进浅灰水汽。天光均匀，人物手背留一点温暖的肉色。
 - English　A worn table and concrete wall in muted blue-gray. Keep their textures crisp. The river beyond the window is a shade lighter, with distant buildings fading into pale mist. Even daylight, a trace of warmth on the hands.
 - 运镜　固定中远景，让一艘船缓缓划过窗外，人物留在原地。
@@ -64,6 +72,8 @@
 
 - 适用　家庭喜剧、摊牌
 - 配色　番茄红、蓝绿，饱和度 5/5，反差 3/5，暗部深蓝绿，亮部清透亮白
+- 只调色　增强已有红色的番茄红饱和度，冷色面偏蓝绿，暗部深青，保留中性白和自然肤色。
+- Grade　Intensify existing reds toward tomato red. Shift cool areas toward turquoise and shadows toward deep teal. Preserve neutral whites and natural skin.
 - 中文　大片蓝绿色釉面砖铺满背景，前景是一截饱满的番茄红衣袖。干净的白色侧光，釉面有小块亮白反射，阴影偏深青，保留自然肤色。
 - English　A vivid tomato-red sleeve against broad turquoise glazed tiles. Neutral daylight, clean white glints on glaze, deep teal shadows, natural skin.
 - 运镜　镜头跟着红袖轻移，背景保持平稳。
@@ -77,6 +87,8 @@
 
 - 适用　偶遇、带点古怪的日常
 - 配色　橄榄绿、樱桃红，饱和度 4/5，反差 4/5，暗部墨绿，亮部蜂蜜金
+- 只调色　中间调偏橄榄绿，暗部墨绿，暖高光偏蜂蜜金。只增强已有的小面积红色。
+- Grade　Grade midtones olive, shadows forest green and warm highlights honey gold. Accentuate only small existing reds.
 - 中文　旧木和偏黄的橄榄绿占据室内，暗处沉到墨绿。桌边一盏小红灯罩，灯下铺开蜂蜜色暖光。保留木头的磨损，红色只出现这一处。
 - English　Aged olive-green walls, bottle-green shadows, worn wood. A single small cherry-red lampshade casts a honey-colored pool of light.
 - 运镜　缓慢横移，让红灯从前景露出来。
@@ -90,6 +102,8 @@
 
 - 适用　约会、错过、歌舞
 - 配色　靛蓝、明黄，饱和度 5/5，反差 4/5，暗部蓝紫，亮部暖白光点
+- 只调色　冷暗部偏靛蓝和蓝紫，让已有暖色亮点集中到明黄，限制高光溢出。
+- Grade　Push cool shadows toward indigo and violet. Steer warm points toward vivid yellow while protecting highlights.
 - 中文　窗外是日落后的浓靛蓝天空，城市灯火刚亮，远处只有细小的暖白光点。室内一束暖光落在明黄色裙子上，暗部偏蓝紫，天空保留渐变。
 - English　A deep indigo sky just after sunset, tiny warm city lights, a pool of warm light on a daffodil-yellow dress. Violet-blue shadows and a smooth sky gradient.
 - 运镜　缓缓拉远，让天空逐渐占满上半幅。
@@ -103,6 +117,8 @@
 
 - 适用　潮湿夜景、寻人、梦与现实交错
 - 配色　松石绿、暗红，饱和度 4/5，反差 4/5，暗部墨绿，亮部细碎暖红
+- 只调色　压低环境亮度，中间调偏松石绿，暗部墨绿。保住主体层次，只强调原有的暗红光点。
+- Grade　Lower ambient exposure, tint midtones turquoise and deepen shadows to emerald. Keep the subject legible and emphasize only existing dark red glints.
 - 中文　雨夜，深松石绿的灯光铺在旧墙和潮湿路面上。远处只有一盏暗红灯，它在玻璃上的倒影停在人物肩旁。脸颊由很弱的中性侧光照亮，眼睛清楚，窗框沉进墨绿。
 - English　On a rainy night, deep teal light pools on worn walls and wet pavement. A distant red lamp echoes in the glass beside the shoulder. Faint neutral side light keeps the eyes clear as the window frame falls into dark green.
 - 运镜　镜头平缓向侧面移动，让红色倒影从肩旁滑到空椅上。
@@ -118,6 +134,8 @@
 
 - 适用　独居、分手后的日常
 - 配色　珊瑚红、浅杏，饱和度 3/5，反差 2/5，暗部暖棕灰，亮部奶油白
+- 只调色　中间调偏珊瑚粉和浅杏，暗部微抬至暖棕灰，高光奶油白，收淡冷蓝。
+- Grade　Warm midtones to coral and apricot. Lift shadows to soft taupe, roll highlights to cream and reduce cool blues.
 - 中文　珊瑚红衣料、浅杏色墙面与浅木桌，整间屋子晒着散射日光。阴影是抬起一点的暖棕灰，窗外亮到奶油白。减少冷蓝，空座位也分到同样温柔的光。
 - English　Soft daylight on a faded coral shirt, apricot walls and pale wood. Lift warm gray shadows, creamy highlights, little blue. Light the empty seat as tenderly as the subject.
 - 运镜　从空座慢慢摇向人物，中途不停顿。
@@ -131,6 +149,8 @@
 
 - 适用　遗物、线索、前后呼应
 - 配色　黑白、局部红，饱和度 1/5，反差 4/5，暗部实黑，亮部银白
+- 只调色　用实黑和银白建立黑白层次。仅在原图已有小块红色时保留其中一处，否则保持全黑白。
+- Grade　Build a monochrome scale from solid black to silver white. Retain one small existing red accent if present, otherwise stay monochrome.
 - 中文　人物、皮肤、窗外、桌椅全部用黑白灰呈现，窗框近黑，瓷杯银白。只保留桌面上一副暗红手套的颜色，针织纹理清楚，手套不发光。
 - English　Monochrome scene with solid blacks and silver whites. Preserve color only in one pair of dark red knitted gloves on the table. No red spill.
 - 运镜　焦点从人物移到手套，其他物件始终无彩色。
@@ -144,6 +164,8 @@
 
 - 适用　试探、夜里再见面
 - 配色　海蓝、微紫，饱和度 4/5，反差 4/5，暗部深海蓝，亮部青白反光
+- 只调色　让暗部沉到深海蓝，中间调略偏紫，已有反光偏青白，保留暖色层次。
+- Grade　Sink shadows into marine blue, tint midtones violet and shift existing reflections to cyan white. Preserve warm tonal detail.
 - 中文　海面反来的蓝青微光贴着靠窗那侧脸颊，另一侧只留一线紫光。暗处是深海蓝，眼睛和皮肤上的小块反光清楚，保留肤色深浅与毛孔。
 - English　Blue-green light reflected from the sea grazes one cheek. A thin violet rim on the far side, deep marine shadows and fine specular highlights on textured skin.
 - 运镜　缓慢靠近，停在眼睛里那一点亮光上。
@@ -153,15 +175,18 @@
 
 ### 16 张艺谋《英雄》
 
-**同一件事，让两个人各讲一遍**　先拍她记得的那次见面，再拍对方记得的那次。窗框、座位和白瓷杯都留在原位，只换一整片颜色。
+**风把红袖和金叶吹向同一边**　用秋林段落的红与金。先让大片金叶铺满远处，人物只占画面一侧，红袖在近处接住视线。
 
-- 适用　多视角叙事、记忆分歧、古装与现代戏的平行剪辑
-- 配色　朱红、瓷白，饱和度 5/5，反差 4/5，暗部深绛，亮部素白
-- 中文　正面平视，大片朱红色帷幔占据背景，褶皱深处渐暗到深绛色。中性侧光勾出人物的轮廓，白瓷杯保留一线干净的白。其他杂色收淡，红色集中在帷幔上。
-- English　An eye-level frontal view. Broad vermilion drapery fills the background, deepening to burgundy in the folds. Neutral side light outlines the figure. Keep a single clean white glint on the porcelain cup and mute competing hues.
-- 运镜　固定机位。切到另一段回忆时保持构图，把朱红和深绛分别换成湖蓝和靛蓝。
-- Motion　Lock the camera. Match-cut to the other memory in identical framing, replacing vermilion and burgundy with lake blue and indigo.
-- 调整　只出一张时选定一种主色。要两版回忆时分别出图，避免红蓝同时抢占画面。
+- 适用　等待、诀别、同一事件的不同回忆
+- 配色　朱红、金黄，饱和度 5/5，反差 4/5，暗部深绛，亮部浅金
+- 只调色　把原有黄色推向明亮的金黄，已有红色压到朱红和深绛。保留自然肤色，收淡其他杂色，避免整张泛黄。
+- Grade　Lift existing yellows toward luminous gold and deepen reds to vermilion and burgundy. Keep skin natural and mute competing hues without a global yellow cast.
+- 中文　古亭向一片金黄的胡杨林敞开。中景，人物偏在画面右侧，素面朱红长袖垂在深色木栏上。低斜逆光穿透树叶，风把几缕黑发和袖边吹向左侧。近处一片叶子掠过镜头，远处一整片金色仍然清晰。
+- English　An open wooden pavilion overlooks a grove of golden poplars. In a medium shot the figure sits to the right, plain vermilion sleeves resting on the dark railing. Low backlight shines through the leaves. Wind carries loose hair and silk to the left. A leaf passes close to the lens against the expanse of gold.
+- 运镜　固定中景，等一阵风从树梢吹到衣袖，人物保持不动。
+- Motion　Hold the medium shot as a gust moves from the trees to the sleeve. Keep the figure still.
+- 调整　若用户指定湖面段落，改用静水、水平构图和大面积湖蓝，暗部沉到靛蓝，反光近白。不要把两套配色混在一帧。
+
 - 片目　[《英雄》摄影访谈](https://reverseshot.org/interviews/entry/295/christopher-doyle)
 
 ## 现场光线
@@ -172,6 +197,8 @@
 
 - 适用　离乡、告别、夏末
 - 配色　麦金、灰蓝，饱和度 3/5，反差 4/5，暗部冷褐，亮部金色发丝
+- 只调色　亮部染麦金，暗部冷褐，远处的冷色偏灰蓝。沿已有轮廓提亮，保留高光层次。
+- Grade　Grade highlights wheat gold, shadows cool brown and distant cool tones slate blue. Lift existing rim highlights gently.
 - 中文　日轮下沿贴住地平线，麦田的金色余光从人物背后擦亮发丝。面部背光，靠天空的灰蓝散射光看清轮廓。近处阴影冷褐，只有太阳附近略微泛光。
 - English　Last sliver of sun on the horizon. Wheat-gold backlight rims the hair while blue-gray skylight fills the face. Cool brown shadows, bloom only near the sun.
 - 运镜　轻轻侧移，让太阳从发丝间一闪而过。
@@ -185,6 +212,8 @@
 
 - 适用　初恋、冬日、回忆
 - 配色　雪白、浅蓝灰，饱和度 1/5，反差 2/5，暗部柔和炭灰，亮部漫开的亮白
+- 只调色　提亮白色和中间调，浅蓝灰阴影保持通透，最深处保留炭灰，细节不泛白。
+- Grade　Lift whites and midtones with airy pale blue-gray shadows and a charcoal black point. Preserve fine detail.
 - 中文　窗外积雪把天光反射进来，浅蓝灰阴影很淡。窗沿的白光轻轻漫开，白毛衣仍看得见织纹。头发保留一块完整的炭灰，睫毛清楚。
 - English　Snow bounces cool daylight through the window. Pale blue-gray shadows, soft white bloom at the window edge, visible knit texture and charcoal-dark hair.
 - 运镜　固定画面，雪粒从窗外慢慢落下。
@@ -198,6 +227,8 @@
 
 - 适用　都市、疏离、旁观
 - 配色　灰绿、水泥灰，饱和度 2/5，反差 3/5，暗部灰黑，亮部淡银色
+- 只调色　中间调偏水泥灰和灰绿，暗部灰黑，亮部淡银，保持原有明暗层次。
+- Grade　Mute midtones to concrete gray and gray-green with charcoal shadows and pale silver highlights. Keep the existing tonal separation.
 - 中文　阴天，从街上隔着餐馆玻璃往里拍。对街灰绿楼房和电线的淡银色倒影，叠在人物深色衣服上。眼睛附近玻璃通透，室内比街景暗一层。
 - English　From the street, look through glass on an overcast day. Muted green-gray buildings and silver wire reflections cross the dark coat, leaving the eyes legible. Interior one stop darker.
 - 运镜　沿街缓慢横移，倒影滑过肩膀，人物不动。
@@ -211,6 +242,8 @@
 
 - 适用　青春往事、盛夏午后、旧街与院落
 - 配色　麦黄、旧砖红，饱和度 3/5，反差 4/5，暗部暖褐，亮部偏白的浅金
+- 只调色　提高亮部反差，让高光接近浅金白，中间调偏麦黄和砖红，暗部保留温暖的褐色。
+- Grade　Increase highlight contrast with pale gold whites, wheat and brick midtones and warm brown shadows.
 - 中文　盛夏正午，阳光从高处越过窗沿，在桌面切下一块边缘清楚的亮斑。杯影短而深，窗外白墙接近亮白。反射光把脸颊照成自然的暖麦色，阴影里仍能分辨红砖的纹路。
 - English　High summer noon. Sunlight cuts a hard-edged patch across the table. The cup casts a short, dark shadow on the tabletop. Outside, the sunlit wall is almost white. Bounced light warms the cheeks. Retain the texture of red brick in shade.
 - 运镜　镜头随视线轻轻上仰，白墙反光短暂掠过镜头后停住。
@@ -226,6 +259,8 @@
 
 - 适用　家庭往事、街区群像
 - 配色　银灰、炭黑，饱和度 0/5，反差 3/5，暗部黑里有细节，亮部层次分明的白
+- 只调色　全黑白。把暗部拉到炭黑，展开银灰中间调，区分漫反射白和镜面高光，保留暗部细节。
+- Grade　Remove all chroma. Separate charcoal shadows, silver midtones, diffuse whites and specular highlights without crushing shadow detail.
 - 中文　全黑白，广角平视，近处地砖、中间人物和远处街道都清楚。黑衣中还能分辨褶子，灰阶细密，白瓷与窗外的白墙有亮度差，颗粒极细。
 - English　Deep-focus monochrome wide shot. Fine tonal separation from tiled floor to distant street, texture in black cloth, distinct whites on porcelain and plaster, very fine grain.
 - 运镜　固定广角，让远处街上的光影自己变化。
@@ -239,6 +274,8 @@
 
 - 适用　封闭空间、心理惊悚
 - 配色　煤黑、冷白，饱和度 0/5，反差 5/5，暗部大片纯黑，亮部刺眼硬白
+- 只调色　全黑白，压深暗部，缩窄中间调，强化冷硬的亮白和煤黑之间的反差。
+- Grade　Remove all chroma, deepen shadows and compress midtones for stark contrast between coal black and hard whites.
 - 中文　粗颗粒黑白近景。小窗投来一束硬侧光，亮面看得清皮肤和粗毛衣的纹理，背光一侧很快落入纯黑。让狭窄的窗沿接近刺眼的白。
 - English　Grainy black-and-white close-up. A narrow shaft of hard light catches skin and coarse wool. Rapid falloff to solid black, stark window whites, one eye glint.
 - 运镜　固定近景，保留呼吸带来的细小起伏。
@@ -252,6 +289,8 @@
 
 - 适用　古装、窥见、欲言又止
 - 配色　黛绿、红棕，饱和度 3/5，反差 3/5，暗部深墨绿，亮部绢面柔光
+- 只调色　绿调压到黛绿，暖色偏红棕，暗部墨绿，亮部柔和，保留前后景的细微层次。
+- Grade　Deepen greens to subdued jade, warm hues to red-brown and shadows to dark pine. Keep highlights soft and preserve depth.
 - 中文　镜头左前景垂着半透明薄绢，隔着它看见红棕木框和黛绿衣料。窗外漫射光照亮绢丝，纱后反差轻，未遮挡的眼睛清晰，深处压到墨绿。
 - English　A translucent silk curtain crosses the left foreground. Mahogany frames and dark jade fabric beyond it. Diffuse light catches individual threads; keep the uncovered eye sharp.
 - 运镜　机位锁定，风把轻纱带开一点再落回去。
@@ -261,13 +300,16 @@
 
 ### 17 陈凯歌《霸王别姬》
 
-**让灯先照到绣线**　人还在暗处，袖口的金线已经亮了。哪怕把戏台换成一张旧餐桌，也能让观众等着她抬头。
+**镜子里的人还没上场**　把镜头放在候场的人身后。镜外有人匆忙走过，镜中那双眼睛一直望向台口。
 
-- 适用　舞台后台、年代戏、久别重逢
+- 适用　舞台后台、年代戏、等待与重逢
 - 配色　暗朱红、旧金，饱和度 3/5，反差 5/5，暗部棕黑，亮部金白
-- 中文　室内深处是暗朱红的旧墙。一束斜上方的暖白侧光擦过袖口的金色绣线，照亮半边脸，另一侧沉入棕黑。空气里有薄薄的浮尘，金线清晰，绒布几乎不反光。
-- English　A faded crimson wall recedes into shadow. Warm white light from high on one side picks out the gold thread on a cuff and half the face. The far cheek falls into brown-black shade. Fine dust hangs in the beam. Velvet absorbs the light.
-- 运镜　从袖口缓慢上摇到眼睛，保留同一侧的光向。
-- Motion　Tilt slowly from the cuff to the eyes, keeping the key light on the same side.
-- 调整　如果整张都泛金，把金色限制在绣线和少量反光上。现代衣服没有刺绣时，换成袖扣或手表。
+- 只调色　让背景暖色沉到暗朱红，阴影压至棕黑。受光面偏暖白，只有最亮的边缘泛旧金，保留暗部纹理。
+- Grade　Deepen warm background tones to muted crimson and shadows to brown-black. Keep lit areas warm ivory with antique gold on the brightest edges only. Preserve shadow texture.
+- 中文　旧京戏院后台，越过虚焦的肩头，从斑驳的妆镜里看候场的旦角。鬓边点翠，眼尾胭脂，目光停在通往台口的暗门。高窗一道冷光穿过浮尘，擦亮脸侧和珠穗。妆台灯从下方托住暖色，暗红戏衣沉入棕黑，镜里还有忙碌的人影。
+- English　Backstage in an old Beijing opera house, look past a blurred shoulder into a worn dressing mirror. A performer in a dan role waits, eyes on the dark stage entrance, with rouge at the eyes and blue ornaments at the temples. Cool light from a high window catches the cheek and pearls through the haze. Warm bulbs glow below. Crimson silk recedes into brown-black as others move in the mirror.
+- 运镜　越肩缓推到镜中的眼睛，焦点留在镜中，身后的人影一晃而过。
+- Motion　Push slowly over the shoulder toward the reflected eyes. Hold focus on the reflection as a figure passes behind.
+- 调整　去掉正面棚拍的均匀光。让前景肩膀挡住一点镜框，保留冷窗光与妆台暖光的方向差。
+
 - 片目　[《霸王别姬》参考资料](https://www.festival-cannes.com/en/f/bawang-bieji-2/)
