@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>一键帮你把你的出片质感，对齐电影大师水平！</strong><br>
-  20 位导演 · 5 种配色思路 · <a href="README.en.md">English</a>
+  20 位导演 · 5 种配色思路 · <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">下载 Skill</a> · <a href="README.en.md">English</a>
 </p>
 
 ![窗边等人的九宫格。中间为原版，周围依次展示岩井俊二、杨德昌、阿莫多瓦、张艺谋、毕赣、贾樟柯、姜文、陈凯歌的电影配色。](docs/images/film-dna-grid.jpg)

@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Give your shots the look of great cinema in one click.</strong><br>
-  20 directors · 5 color techniques · <a href="README.md">简体中文</a>
+  20 directors · 5 color techniques · <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">Download Skill</a> · <a href="README.md">简体中文</a>
 </p>
 
 ![Eight film-inspired looks around a neutral café scene](docs/images/film-dna-grid-en.jpg)
