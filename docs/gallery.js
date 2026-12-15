@@ -45,8 +45,9 @@ let saved = new Set();
 try {
   saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'));
 } catch {}
-let cards = [],
-  results = [],
+const { cards, thumbs } = JSON.parse($('#library').textContent);
+thumbs.T001 = $('#cover').src;
+let results = [],
   tab = 'all',
   onlySaved = false,
   slide = 0;
@@ -98,11 +99,45 @@ function toggleFavorite(id) {
   if (onlySaved) render();
   updateFavorites();
 }
+// Give the cover a head start, but don't block upgrades if it fails.
+let releaseTiles;
+const coverReady = new Promise((resolve) => {
+  releaseTiles = resolve;
+  setTimeout(resolve, 1800);
+});
+
+// Keep the current pixels on screen until the sharper image has loaded.
+function upgrade(img, url, priority, done) {
+  const next = new Image();
+  next.fetchPriority = priority;
+  next.onload = () => {
+    if (!img.isConnected) return;
+    if (done) done(next);
+    else img.src = url;
+  };
+  next.src = url;
+}
 function showHero(index) {
   slide = (index + featured.length) % featured.length;
   const c = feature();
-  $('#cover').src = 'images/featured/' + c.id + '.webp';
-  $('#cover').alt = c.director + '《' + c.film + '》风格样片';
+  const cover = $('#cover');
+  const apply = (src) => {
+    if (feature() !== c) return;
+    cover.dataset.id = c.id;
+    cover.alt = c.director + '《' + c.film + '》风格样片';
+    cover.src = src;
+  };
+  if (thumbs[c.id]) apply(thumbs[c.id]);
+  else {
+    const small = 'images/top100/thumbs/' + c.id + '.webp';
+    upgrade(cover, small, 'high', (next) => {
+      if (cover.dataset.id !== c.id) apply(next.src);
+    });
+  }
+  upgrade(cover, 'images/featured/' + c.id + '.webp', 'high', (next) => {
+    apply(next.src);
+    releaseTiles();
+  });
   $('#featureTitle').textContent = c.film;
   $('#featureTitle').classList.toggle('long', c.film.length > 7);
   $('#featureFilm').textContent = c.film_en;
@@ -112,18 +147,38 @@ function showHero(index) {
   $('.meter i').style.width = ((slide + 1) / featured.length) * 100 + '%';
   mark($('#keep'), c.id);
 }
-// Keep the first screen fast even when the browser eagerly fetches offscreen lazy images.
+function loadTile(img) {
+  const c = byId(img.dataset.id);
+  function sharpen() {
+    if (navigator.connection?.saveData) return;
+    coverReady.then(() => {
+      if (!img.isConnected || img.clientWidth * devicePixelRatio <= img.naturalWidth) return;
+      const box = img.getBoundingClientRect();
+      if (box.bottom >= 0 && box.top < innerHeight) upgrade(img, preview(c), 'low');
+    });
+  }
+  if (thumbs[c.id]) return sharpen();
+  img.onload = () => {
+    img.onload = null;
+    sharpen();
+  };
+  img.onerror = () => {
+    img.onerror = img.onload = null;
+    img.src = preview(c);
+  };
+  img.src = 'images/' + (c.id.startsWith('T') ? 'top100/' : '') + 'thumbs/' + c.id + '.webp';
+}
 const nearby = 'IntersectionObserver' in window
   ? new IntersectionObserver((entries, observer) => {
       for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
+        if (!isIntersecting || !target.isConnected) continue;
         observer.unobserve(target);
-        target.src = target.dataset.src;
+        loadTile(target);
       }
-    }, { rootMargin: '160px 0px' })
+    }, { rootMargin: '60px 0px' })
   : null;
 
-function tile(c, index) {
+function tile(c) {
   const article = document.createElement('article');
   article.className = 'card';
   article.innerHTML =
@@ -132,15 +187,10 @@ function tile(c, index) {
     '</button>';
   const img = article.querySelector('img');
   img.decoding = 'async';
-  if (index < 4 || !nearby) img.src = preview(c);
-  else {
-    img.dataset.src = preview(c);
-    nearby.observe(img);
-  }
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = original(c);
-  };
+  img.dataset.id = c.id;
+  if (thumbs[c.id]) img.src = thumbs[c.id];
+  if (nearby) nearby.observe(img);
+  else loadTile(img);
   article.querySelector('strong').textContent = c.film;
   article.querySelector('.meta span').textContent = c.id;
   article.querySelector('.meta').append(c.director);
@@ -271,8 +321,11 @@ function display(c) {
   draft.id = 'image';
   draft.alt = c.director + '《' + c.film + '》风格样片';
   draft.fetchPriority = 'high';
-  draft.src = preview(c);
+  const tileImage = $('#grid img[data-id="' + c.id + '"]');
+  const cached = tileImage?.naturalWidth ? tileImage.src : thumbs[c.id];
+  draft.src = cached || preview(c);
   $('#photo').replaceChildren(draft);
+  if (cached && !cached.endsWith(preview(c))) upgrade(draft, preview(c), 'high');
   const image = new Image();
   image.id = 'image';
   image.alt = draft.alt;
@@ -401,16 +454,4 @@ function init() {
   window.addEventListener('hashchange', fromHash);
   fromHash();
 }
-fetch('catalog.json')
-  .then((response) => {
-    if (!response.ok) throw Error('Catalog ' + response.status);
-    return response.json();
-  })
-  .then((data) => {
-    cards = data;
-    init();
-  })
-  .catch((error) => {
-    console.error(error);
-    $('#empty').textContent = '镜头库加载失败，请刷新页面。';
-  });
+init();

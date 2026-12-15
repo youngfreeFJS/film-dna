@@ -238,14 +238,14 @@ nav button[aria-pressed='true']::after {
   object-position: center 53%;
   cursor: pointer;
 }
-.cover[src$='T001.webp'] {
+.cover[data-id='T001'] {
   transform: scaleX(-1);
   object-position: center 39%;
 }
-.cover[src$='T003.webp'] {
+.cover[data-id='T003'] {
   object-position: center 61%;
 }
-.cover[src$='T004.webp'] {
+.cover[data-id='T004'] {
   object-position: center 60%;
 }
 #feature::after {
@@ -906,10 +906,10 @@ blockquote {
   .cover {
     object-position: 46% 46%;
   }
-  .cover[src$='T002.webp'] {
+  .cover[data-id='T002'] {
     object-position: 80% center;
   }
-  .cover[src$='T001.webp'] {
+  .cover[data-id='T001'] {
     object-position: 50% 36%;
   }
   #feature::after {
