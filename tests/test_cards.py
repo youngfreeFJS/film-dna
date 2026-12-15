@@ -1,6 +1,9 @@
 """Exercise the archive in an empty directory, without importing the development copy."""
 
+import hashlib
+from html import unescape
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -231,20 +234,38 @@ class TestCards(unittest.TestCase):
                 self.call("show", "--top100", *[c[field] for c in cards]), cards
             )
         self.assertEqual(len({c["director"] for c in cards + self.call("list")}), 111)
-        for filename, fields in [
-            ("README.md", ("director", "film")),
-            ("README.en.md", ("director_en", "film_en")),
-        ]:
-            content = (Path(__file__).resolve().parents[1] / filename).read_text()
-            rows = [
-                r
-                for r in content.splitlines()
-                if r.startswith("| T") and r[3].isdigit()
+
+    def test_top100_gallery(self):
+        root = Path(__file__).resolve().parents[1]
+        cards = self.call("show", "--top100", *[str(i) for i in range(1, 101)])
+        for filename, suffix in [("README.md", ""), ("README.en.md", "_en")]:
+            content = (root / filename).read_text(encoding="utf-8")
+            cells = [
+                unescape(cell)
+                for cell in re.findall(r"<td [^>]+>(.*?)</td>", content, re.S)
+                if "docs/images/top100/" in cell
             ]
-            self.assertEqual(len(rows), 100)
-            for row, card in zip(rows, cards):
-                for field in ("id", *fields):
-                    self.assertIn(card[field], row)
+            self.assertEqual(len(cells), 100)
+            for cell, card in zip(cells, cards):
+                key = card["id"]
+                self.assertIn(f'href="docs/images/top100/{key}.webp"', cell)
+                self.assertIn(f'src="docs/images/top100/thumbs/{key}.webp"', cell)
+                self.assertIn(f"references/top100.md#{key.lower()}-", cell)
+                self.assertIn(f">{key}</a>", cell)
+                self.assertIn(card["director" + suffix], cell)
+                self.assertIn(card["film" + suffix], cell)
+        for folder in ("", "thumbs"):
+            hashes = set()
+            for card in cards:
+                data = (
+                    root / "docs/images/top100" / folder / (card["id"] + ".webp")
+                ).read_bytes()
+                self.assertEqual(data[:4], b"RIFF")
+                self.assertEqual(data[8:12], b"WEBP")
+                self.assertEqual(len(data), int.from_bytes(data[4:8], "little") + 8)
+                hashes.add(hashlib.sha256(data).digest())
+            self.assertEqual(len(hashes), 100)
+        self.assertFalse((self.skill / "docs").exists())
 
     def test_top100_lookup_and_conflicts(self):
         rows = self.call(
