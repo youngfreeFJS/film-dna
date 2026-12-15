@@ -57,8 +57,10 @@ let current,
   toastTimer;
 const byId = (id) => cards.find((c) => c.id === id);
 const feature = () => byId(featured[slide]);
-const original = (card) => 'images/originals/' + card.id + '.webp';
-const preview = (card) => 'images/' + (card.id.startsWith('T') ? 'top100/' : 'stills/') + card.id + '.webp';
+const asset = (folder, c) => 'images/' + folder + '/' + c.id + '.webp' + (c.width >= 1536 && !featured.includes(c.id) ? '?v=hd' : '');
+const original = (c) => asset('originals', c);
+const preview = (c) => asset(c.id.startsWith('T') ? 'top100' : 'stills', c);
+const large = (c) => featured.includes(c.id) ? asset('featured', c) : c.width >= 1536 ? asset('hd', c) : original(c);
 
 function notify(message) {
   const el = $('#toast');
@@ -166,7 +168,7 @@ function loadTile(img) {
     img.onerror = img.onload = null;
     img.src = preview(c);
   };
-  img.src = 'images/' + (c.id.startsWith('T') ? 'top100/' : '') + 'thumbs/' + c.id + '.webp';
+  img.src = asset(c.id.startsWith('T') ? 'top100/thumbs' : 'thumbs', c);
 }
 const nearby = 'IntersectionObserver' in window
   ? new IntersectionObserver((entries, observer) => {
@@ -306,6 +308,33 @@ function showText() {
     (dt, i) => (dt.textContent = (english ? ['Frame', 'Light', 'Motion'] : ['构图', '光色', '运镜'])[i]),
   );
 }
+// Retain one lookahead image. Promote the same element on navigation, even
+// if its request is still running, and discard stale requests on close or skip.
+let lookahead, loading;
+function cancelImage(image) {
+  if (!image) return;
+  image.onload = image.onerror = null;
+  if (!image.complete) image.removeAttribute('src');
+}
+function stopLoading() {
+  cancelImage(lookahead);
+  cancelImage(loading);
+  lookahead = loading = null;
+}
+function adjacent(offset) {
+  return sequence[(sequence.indexOf(current) + offset + sequence.length) % sequence.length];
+}
+function preloadNext() {
+  if (!viewer.open || sequence.length < 2 || navigator.connection?.saveData) return;
+  const image = new Image();
+  image.fetchPriority = 'low';
+  image.decoding = 'async';
+  image.onerror = () => {
+    if (lookahead === image) lookahead = null;
+  };
+  lookahead = image;
+  image.src = large(adjacent(1));
+}
 function display(c) {
   current = c;
   $('#title').textContent = c.film;
@@ -315,25 +344,24 @@ function display(c) {
   $('#before').disabled = $('#after').disabled = sequence.length < 2;
   $('#downloadBtn').href = $('#original').href = original(c);
   $('#downloadBtn').download = 'FilmDNA-' + c.id + '-' + c.film + '.webp';
-  $('#resolution').textContent = c.width + ' × ' + c.height + ' · 原图加载中';
+  $('#resolution').textContent = c.width + ' × ' + c.height + ' · 高清加载中';
   $('#swatches').replaceChildren();
-  const draft = new Image();
-  draft.id = 'image';
-  draft.alt = c.director + '《' + c.film + '》风格样片';
-  draft.fetchPriority = 'high';
-  const tileImage = $('#grid img[data-id="' + c.id + '"]');
-  const cached = tileImage?.naturalWidth ? tileImage.src : thumbs[c.id];
-  draft.src = cached || preview(c);
-  $('#photo').replaceChildren(draft);
-  if (cached && !cached.endsWith(preview(c))) upgrade(draft, preview(c), 'high');
-  const image = new Image();
+  const src = large(c);
+  const image = lookahead?.getAttribute('src') === src ? lookahead : new Image();
+  if (image === lookahead) lookahead = null;
+  stopLoading();
+  loading = image;
+  const alt = c.director + '《' + c.film + '》风格样片';
   image.id = 'image';
-  image.alt = draft.alt;
+  image.alt = alt;
   image.fetchPriority = 'high';
   image.onload = () => {
-    if (!draft.isConnected) return;
-    draft.replaceWith(image);
-    $('#resolution').textContent = image.naturalWidth + ' × ' + image.naturalHeight + ' · 无损 WebP';
+    if (loading !== image || !viewer.open) return;
+    loading = null;
+    image.onload = image.onerror = null;
+    $('#photo').replaceChildren(image);
+    $('#resolution').textContent = image.naturalWidth + ' × ' + image.naturalHeight + ' · 高清';
+    preloadNext();
     $('#swatches').replaceChildren(
       ...palette(image).map((color) => {
         const button = document.createElement('button');
@@ -346,10 +374,22 @@ function display(c) {
     );
   };
   image.onerror = () => {
-    if (!draft.isConnected) return;
-    $('#resolution').textContent = '原图加载失败，当前为预览';
+    if (loading !== image) return;
+    loading = null;
+    $('#resolution').textContent = '高清图加载失败，当前为预览';
+    $('#image').src = preview(c);
   };
-  image.src = original(c);
+  if (image.complete && image.naturalWidth) {
+    image.onload();
+  } else {
+    const draft = new Image();
+    draft.id = 'image';
+    draft.alt = alt;
+    const tileImage = $('#grid img[data-id="' + c.id + '"]');
+    draft.src = (tileImage?.naturalWidth && tileImage.src) || thumbs[c.id] || preview(c);
+    $('#photo').replaceChildren(draft);
+    if (!image.hasAttribute('src')) image.src = src;
+  }
   mark($('#like'), c.id);
   showText();
   viewer.scrollTop = 0;
@@ -358,11 +398,11 @@ function display(c) {
 function openShot(c, order) {
   sequence = order.slice();
   $('#toast').hidden = true;
-  display(c);
   if (!viewer.open) viewer.showModal();
+  display(c);
 }
 function next(offset) {
-  display(sequence[(sequence.indexOf(current) + offset + sequence.length) % sequence.length]);
+  if (sequence.length > 1) display(adjacent(offset));
 }
 function init() {
   saved = new Set([...saved].filter((id) => byId(id)));
@@ -433,7 +473,10 @@ function init() {
   }
   viewer.oncancel = clearShotLink;
   viewer.onclose = () => {
-    if (!viewer.open) clearShotLink();
+    if (!viewer.open) {
+      stopLoading();
+      clearShotLink();
+    }
   };
   document.addEventListener('keydown', (e) => {
     if (viewer.open) {
