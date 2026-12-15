@@ -20,3 +20,10 @@ class GalleryTest(unittest.TestCase):
                 if key in ("T001", "T002", "T003", "T004"):
                     self.assertTrue((DOCS / "images/featured" / f"{key}.webp").is_file())
                     self.assertEqual(card["width"], 1536)
+
+    def test_readme_links(self):
+        for name in ("README.md", "README.en.md"):
+            readme = (DOCS.parent / name).read_text(encoding="utf-8")
+            for card in catalog():
+                link = f'https://youngfreefjs.github.io/film-dna/#{card["id"]}"'
+                self.assertEqual(readme.count(link), 1, (name, link))

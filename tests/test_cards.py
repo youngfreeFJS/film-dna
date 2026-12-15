@@ -248,8 +248,9 @@ class TestCards(unittest.TestCase):
             self.assertEqual(len(cells), 100)
             for cell, card in zip(cells, cards):
                 key = card["id"]
-                self.assertIn(f'href="docs/images/top100/{key}.webp"', cell)
-                self.assertIn(f'src="docs/images/top100/thumbs/{key}.webp"', cell)
+                self.assertIn(f'href="https://youngfreefjs.github.io/film-dna/#{key}"', cell)
+                folder = "" if int(key[1:]) <= 10 else "thumbs/"
+                self.assertIn(f'src="docs/images/top100/{folder}{key}.webp"', cell)
                 self.assertIn(f"references/top100.md#{key.lower()}-", cell)
                 self.assertIn(f">{key}</a>", cell)
                 self.assertIn(card["director" + suffix], cell)
