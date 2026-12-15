@@ -1,6 +1,12 @@
-# Film Color Cards
+<h1 align="center">Give your shots the look of great cinema in one click.</h1>
 
-**Paste into Codex**
+<p align="center">
+  <strong>Film Color Cards</strong> · Codex Skill · <a href="README.md">简体中文</a>
+</p>
+
+![A café scene inspired by Love Letter, Yi Yi and Volver](docs/images/window.jpg)
+
+## Quick start
 
 ```text
 Use $film-color-cards to generate a still of a woman waiting by a café window, with the light and color palette of Shunji Iwai’s Love Letter.

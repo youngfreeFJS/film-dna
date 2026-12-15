@@ -1,6 +1,12 @@
-# 名导演调色 · Film Color Cards
+<h1 align="center">一键帮你把你的出片质感，对齐电影大师水平！</h1>
 
-**复制到 Codex**
+<p align="center">
+  <strong>Film Color Cards</strong> · Codex Skill · <a href="README.en.md">English</a>
+</p>
+
+![同一场景的三种配色，依次参考岩井俊二《情书》、杨德昌《一一》和阿莫多瓦《回归》](docs/images/window-cover.jpg)
+
+## 复制到 Codex
 
 ```text
 用 $film-color-cards 按岩井俊二《情书》的光线和配色，生成一张「她坐在咖啡店窗边等人」的电影样片。
