@@ -1,6 +1,6 @@
 ---
 name: film-dna
-description: 为同一场戏设计不同的电影镜头，按 20 部电影的空间、构图、景别、光色与质感生成拍摄方案、中英文提示词、样片或九宫格。也适用于参考图只调色、光色术语翻译与提示词诊断。Cinematic shot design and color grading.
+description: 为同一场戏设计不同的电影镜头，从 20 张基础卡和 TSPDT 21 世纪 Top 100 导演专题按导演名、片名或排名选取构图、景别、光色与质感，生成拍摄方案、中英文提示词、样片或九宫格。也适用于参考图只调色、光色术语翻译与提示词诊断。Cinematic shot design and color grading by filmmaker, film or TSPDT rank.
 ---
 
 # FilmDNA · 电影镜头设计
@@ -15,7 +15,13 @@ description: 为同一场戏设计不同的电影镜头，按 20 部电影的空
 
 ## 从现场设计镜头
 
-按导演、片名或编号查[镜头卡](references/cards.md)。每张卡是对一个视觉段落的创作解读。库外作品可临时设计，注明来源范围。
+按导演、片名或编号选卡。每张卡是对一个视觉段落的创作解读。库外作品可临时设计，注明来源范围。
+
+- **基础卡**　[20 张镜头卡](references/cards.md)对应 README 样片。纯数字 01–20 沿用原编号。
+- **21 世纪 Top 100 导演**　提到 TSPDT、榜单名次、专题或 T001–T100 时，查[专题卡](references/top100.md)。排名采用 TSPDT 2026 版，联合导演按一席计。按名次选卡时补齐三位，例如第 16 名用 T016 诺兰，基础卡 16 仍为张艺谋。专题以「构图」含景别，「中文 / English」含光色。只读取目标条目。
+- 只给名字时先精确匹配导演或作品，两套都有时优先基础卡。点名作品优先于导演默认片，例如侯孝贤《千禧曼波》用 T034，《刺客聂隐娘》用 15。只说专题和情绪时，从榜内选能表现不同空间关系的拍法，避免只按名次排队。不要把自选影片说成官方代表作。
+
+以「末班车开走后的空站台」为例，T001 从柱后看向空下来的出口，让暖光在柱边截断。T016 沿站台轴线对齐顶灯与地面接缝。T068 拉到远端，让低矮座椅衬出压顶的顶棚。按现场取舍，三版都不补乘客、列车或原片布景。
 
 | 要讲的事 | 可借用的处理 |
 | --- | --- |
@@ -42,9 +48,15 @@ Python 3.9+，在本技能目录运行。未安装 Python 时直接读卡。
 
 ```sh
 python3 scripts/cards.py list
+python3 scripts/cards.py list --top100
+python3 scripts/cards.py show --top100 1 16 68
+python3 scripts/cards.py prompt T001 T016 T068 --scene '末班车开走后的空站台。'
+python3 scripts/cards.py grid --top100 --scene '雨夜，空无一人的街角。'
 python3 scripts/cards.py show 16 17
 python3 scripts/cards.py prompt 16 17 --scene '深夜，她独自站在地铁站台等末班车。'
 python3 scripts/cards.py grid --scene '她独自坐在餐馆窗边，望向窗外。' --json
 ```
+
+用 `--top100` 将查询限定在专题内，数字代表名次。省略该选项时可混用两套编号，如 `16 T016`。
 
 `prompt` 和 `grid` 默认提供可迁移的空间和光色草稿。`--fixed-frame` 保留机位与构图，`--grade-only` 只调色。用 `--lang en` 配英文场景。`prompt --motion` 附运镜。脚本不理解自然语言、不联网、不出图。交付前结合具体场景落实光源和空间，消除冲突。

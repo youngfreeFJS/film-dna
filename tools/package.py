@@ -13,6 +13,7 @@ def build(dest):
         SKILL / "agents/openai.yaml",
         SKILL / "scripts/cards.py",
         SKILL / "references/cards.md",
+        SKILL / "references/top100.md",
         SKILL / "references/words.md",
         SKILL / "references/comparisons.md",
     ]

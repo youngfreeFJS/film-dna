@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 LIBRARY = Path(__file__).resolve().parents[1] / "references" / "cards.md"
 FIELDS = {
@@ -25,15 +26,27 @@ FIELDS = {
 }
 
 
+TOP100 = LIBRARY.with_name("top100.md")
+TOP_GRID = ("T001", "T013", "T025", "T049", "T068", "T046", "T003", "T098")
+TOP_FIELDS = {
+    k: v for k, v in FIELDS.items() if v not in {"scale", "use", "palette", "fix"}
+}
+
+
 def read_cards(path=LIBRARY):
-    """Keep cards.md as the only catalog. Reject partial and duplicate entries."""
+    """Parse one Markdown catalog and reject partial or duplicate entries."""
+    top = path.name == TOP100.name
+    fields = TOP_FIELDS if top else FIELDS
+    pattern = (
+        r"### (T[0-9]{3}) (.+?)《(.+)》" if top else r"### ([0-9]{2}) (.+?)《(.+)》"
+    )
     cards = []
     group = ""
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
             group = line[3:].strip()
         elif line.startswith("### "):
-            match = re.fullmatch(r"### (\d{2}) (.+?)《(.+)》", line)
+            match = re.fullmatch(pattern, line)
             if not (match and group):
                 raise ValueError(f"无效卡片标题 {line}")
             key, director, title = match.groups()
@@ -42,41 +55,60 @@ def read_cards(path=LIBRARY):
             cards.append(dict(id=key, director=director, film=title, group=group))
         elif cards and line.startswith("- "):
             label, _, value = line[2:].partition("　")
-            if label in FIELDS:
-                field = FIELDS[label]
+            if label in fields:
+                field = fields[label]
                 if field in cards[-1]:
                     raise ValueError(f"{cards[-1]['id']} 重复字段 {label}")
                 cards[-1][field] = value.strip()
     if not cards:
         raise ValueError("配色库为空")
     for card in cards:
-        for label, field in FIELDS.items():
+        for label, field in fields.items():
             if not card.get(field):
                 raise ValueError(f"{card['id']} 缺少{label}")
+    if top and [c["id"] for c in cards] != [f"T{i:03}" for i in range(1, 101)]:
+        raise ValueError("专题应按 T001 到 T100 连续排列")
     return sorted(cards, key=lambda card: card["id"])
 
 
-def choose(cards, key):
-    def normalize(value):
-        return "".join(value.casefold().replace("·", "").split())
+def normalize(value):
+    decomposed = unicodedata.normalize("NFKD", value.casefold())
+    return "".join(ch for ch in decomposed if ch.isalnum())
 
-    query = normalize(key.strip().strip("《》"))
+
+def choose(cards, key, top=(), top_only=False):
+    query = normalize(key)
     if not query:
         raise ValueError("请输入编号、片名或导演名")
-
-    def names(card):
-        return (
-            normalize(card[k]) for k in ("director", "film", "director_en", "film_en")
-        )
-
-    exact = [c for c in cards if query.zfill(2) == c["id"] or query in names(c)]
-    matches = exact or [c for c in cards if any(query in value for value in names(c))]
+    rank = re.fullmatch(r"t([0-9]{1,3})", key.strip(), re.I)
+    if rank or key.strip().isdecimal():
+        number = int(rank[1] if rank else key)
+        target = f"T{number:03}" if rank or top_only else f"{number:02}"
+        matches = [c for c in (top if rank or top_only else cards) if c["id"] == target]
+    else:
+        # Exact matches before fragments, then prefer the original catalog.
+        pools = (top,) if top_only else (cards, top)
+        fields = ("director", "film", "director_en", "film_en")
+        matches = []
+        for pool in pools:
+            exact, partial = [], []
+            for card in pool:
+                labels = [normalize(card[k]) for k in fields]
+                if query in labels:
+                    exact.append(card)
+                elif any(query in label for label in labels):
+                    partial.append(card)
+            if exact:
+                matches = exact
+                break
+            if not matches:
+                matches = partial
     if len(matches) != 1:
         titles = "、".join(c["film"] for c in matches)
         raise ValueError(
             f"匹配到多部影片（{titles}），请用编号"
             if titles
-            else f"未找到 {key}，用 list 查看可用卡片"
+            else f"未找到 {key}，用 list 或 list --top100 查看可用卡片"
         )
     return matches[0]
 
@@ -130,7 +162,7 @@ def compose(card, scene, lang, motion=False, grade_only=False, fixed_frame=False
         if fixed_frame:
             parts.append(FRAME_LOCK[lang])
         else:
-            if lang == "zh":
+            if lang == "zh" and "scale" in card:
                 parts.append(card["scale"] + "。")
             parts.append(card["frame_" + lang])
         parts.append(card[lang])
@@ -141,9 +173,14 @@ def compose(card, scene, lang, motion=False, grade_only=False, fixed_frame=False
 
 def select_cards(cards, args):
     if args.action == "list":
-        return cards
-    keys = args.keys or GRID
-    selected = [choose(cards, key) for key in keys]
+        return read_cards(TOP100) if args.top100 else cards
+    keys = args.keys or (TOP_GRID if args.top100 else GRID)
+    top = (
+        read_cards(TOP100)
+        if args.top100 or any(not key.isdecimal() for key in keys)
+        else ()
+    )
+    selected = [choose(cards, key, top, args.top100) for key in keys]
     if args.action == "grid":
         if len(selected) != 8 or len({c["id"] for c in selected}) != 8:
             raise ValueError("九宫格请指定 8 张不同的卡，或留空使用默认组合")
@@ -161,6 +198,9 @@ def main():
         ("grid", "按从左到右、从上到下的顺序生成九宫格草稿"),
     ]:
         sub = subs.add_parser(name, help=help_text)
+        sub.add_argument(
+            "--top100", action="store_true", help="限定 21 世纪专题，数字按榜单名次查找"
+        )
         sub.add_argument("--json", action="store_true", help="输出 JSON 数组")
         if name != "list":
             sub.add_argument(
@@ -195,6 +235,10 @@ def main():
                 summary = dict(id=None, director=None, film=None, group=None)
             else:
                 summary = {k: card[k] for k in ("id", "director", "film", "group")}
+                if args.action == "list" and args.top100:
+                    summary.update(
+                        director_en=card["director_en"], film_en=card["film_en"]
+                    )
                 if getattr(args, "lang", "zh") == "en":
                     heading = "{id}  {director_en} · {film_en}".format(**card)
                     summary.update(
@@ -229,7 +273,9 @@ def main():
                 blocks.append(
                     heading
                     + "\n"
-                    + "\n".join(f"{k}　{card[v]}" for k, v in FIELDS.items())
+                    + "\n".join(
+                        f"{k}　{card[v]}" for k, v in FIELDS.items() if v in card
+                    )
                 )
             else:
                 rows.append(summary)

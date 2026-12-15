@@ -215,6 +215,125 @@ class TestCards(unittest.TestCase):
         self.assertIn("多部影片", self.call("show", "斯", ok=False))
         self.assertIn("不能为空", self.call("prompt", "11", "--scene", "  ", ok=False))
 
+    def test_top100_catalog_and_names(self):
+        ids = [f"T{i:03}" for i in range(1, 101)]
+        self.assertEqual([c["id"] for c in self.call("list", "--top100")], ids)
+        cards = self.call("show", *ids)
+        self.assertEqual(
+            [c["director"] for c in cards[::99]], ["王家卫", "诺亚·鲍姆巴赫"]
+        )
+        self.assertEqual(
+            [c["director"] for c in cards if " & " in c["director_en"]],
+            ["科恩兄弟", "达内兄弟"],
+        )
+        for field in ("director", "director_en", "film", "film_en"):
+            self.assertEqual(
+                self.call("show", "--top100", *[c[field] for c in cards]), cards
+            )
+        self.assertEqual(len({c["director"] for c in cards + self.call("list")}), 111)
+        for filename, fields in [
+            ("README.md", ("director", "film")),
+            ("README.en.md", ("director_en", "film_en")),
+        ]:
+            content = (Path(__file__).resolve().parents[1] / filename).read_text()
+            rows = [
+                r
+                for r in content.splitlines()
+                if r.startswith("| T") and r[3].isdigit()
+            ]
+            self.assertEqual(len(rows), 100)
+            for row, card in zip(rows, cards):
+                for field in ("id", *fields):
+                    self.assertIn(card[field], row)
+
+    def test_top100_lookup_and_conflicts(self):
+        rows = self.call(
+            "show",
+            "16",
+            "t16",
+            "诺兰",
+            "《花样年华》",
+            "Celine Sciamma",
+            "韦斯安德森",
+            "千禧曼波",
+            "侯孝贤",
+        )
+        self.assertEqual(
+            [c["id"] for c in rows],
+            ["16", "T016", "T016", "T001", "T009", "17", "T034", "15"],
+        )
+        rows = self.call(
+            "show", "--top100", "16", "宫崎骏", "韦斯安德森", "侯孝贤", "100"
+        )
+        self.assertEqual(
+            [c["id"] for c in rows], ["T016", "T010", "T025", "T034", "T100"]
+        )
+        for key in ("T000", "T101", "张艺谋", "0", "101", "Anderson"):
+            self.call("show", "--top100", "1", key, ok=False)
+
+    def test_top100_drafts(self):
+        ids = [c["id"] for c in self.call("list", "--top100")]
+        cards = self.call("show", *ids)
+        for lang, scene in [
+            ("zh", "末班车开走后的空站台。"),
+            ("en", "An empty warehouse at night."),
+        ]:
+            args = ["prompt", *ids, "--scene", scene, "--lang", lang]
+            moving = self.call(*args, "--motion")
+            fixed = self.call(*args, "--fixed-frame")
+            grades = self.call(*args, "--grade-only")
+            for rows in [moving, fixed, grades]:
+                self.assertEqual(len({r["prompt"] for r in rows}), 100)
+                self.assertTrue(all(r["prompt"].startswith(scene) for r in rows))
+            for c, m, f, g in zip(cards, moving, fixed, grades):
+                self.assertIn(c["frame_" + lang], m["prompt"])
+                self.assertTrue(m["prompt"].endswith(c["motion_" + lang]))
+                self.assertNotIn(c["frame_" + lang], f["prompt"])
+                self.assertIn(c[lang], f["prompt"])
+                self.assertNotIn(c[lang], g["prompt"])
+                self.assertTrue(g["prompt"].endswith(c["grade_" + lang]))
+                self.assertNotRegex(
+                    m["prompt"],
+                    r"(?i)旅馆|乘客|咖啡|毛衣|woman|actor|passenger|restaurant",
+                )
+
+    def test_top100_grids(self):
+        args = ["--scene", "空站台。"]
+        grid = self.call("grid", "--top100", *args)
+        self.assertEqual(grid[4]["role"], "baseline")
+        self.assertEqual(
+            len({r["id"] for r in grid if (r["id"] or "").startswith("T")}), 8
+        )
+        mixed = self.call(
+            "grid",
+            "16",
+            "T016",
+            "T100",
+            "4",
+            "T001",
+            "T002",
+            "T003",
+            "17",
+            "--fixed-frame",
+            *args,
+        )
+        self.assertEqual(mixed[4]["role"], "original")
+        self.assertEqual([r["id"] for r in mixed[:2]], ["16", "T016"])
+        self.call(
+            "grid",
+            "--top100",
+            "1",
+            "T001",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            *args,
+            ok=False,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
