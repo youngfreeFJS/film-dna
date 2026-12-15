@@ -57,10 +57,10 @@ let current,
   toastTimer;
 const byId = (id) => cards.find((c) => c.id === id);
 const feature = () => byId(featured[slide]);
-const asset = (folder, c) => 'images/' + folder + '/' + c.id + '.webp' + (c.width >= 1536 && !featured.includes(c.id) ? '?v=hd' : '');
+const asset = (folder, c) => 'images/' + folder + '/' + c.id + '.webp' + (!featured.includes(c.id) ? '?v=hd' : '');
 const original = (c) => asset('originals', c);
 const preview = (c) => asset(c.id.startsWith('T') ? 'top100' : 'stills', c);
-const large = (c) => featured.includes(c.id) ? asset('featured', c) : c.width >= 1536 ? asset('hd', c) : original(c);
+const large = (c) => asset(featured.includes(c.id) ? 'featured' : 'hd', c);
 
 function notify(message) {
   const el = $('#toast');

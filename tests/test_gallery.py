@@ -42,3 +42,16 @@ class GalleryTest(unittest.TestCase):
         self.assertIn('data-id="T001" src="data:image/webp;base64,', html)
         self.assertEqual(html.count("data:image/webp;base64,"), 6)
         self.assertLess(len(gzip.compress(html.encode())), 96 * 1024)
+
+    def test_native_gallery_sizes(self):
+        for card in catalog():
+            key = card["id"]
+            directory = "featured" if key in ("T001", "T002", "T003", "T004") else "hd"
+            with self.subTest(key=key):
+                self.assertEqual((card["width"], card["height"]), (1536, 1024))
+                data = (DOCS / "images" / directory / f"{key}.webp").read_bytes()
+                self.assertEqual(data[8:16], b"WEBPVP8 ")
+                self.assertEqual(len(data), int.from_bytes(data[4:8], "little") + 8)
+                self.assertEqual(int.from_bytes(data[26:28], "little") & 16383, 1536)
+                self.assertEqual(int.from_bytes(data[28:30], "little") & 16383, 1024)
+                self.assertLess(len(data), 300 * 1024)
