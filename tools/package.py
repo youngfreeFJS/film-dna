@@ -14,6 +14,7 @@ def build(dest):
         SKILL / "scripts/cards.py",
         SKILL / "references/cards.md",
         SKILL / "references/words.md",
+        SKILL / "references/comparisons.md",
     ]
     dest.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(dest, "w") as archive:

@@ -6,14 +6,14 @@
   <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">Download Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.md">简体中文</a>
 </p>
 
-![One woman waiting, reimagined in eight films. Hero and Farewell My Concubine flank the original.](docs/images/film-dna-grid-en.webp)
+![A woman sits by a restaurant window. Eight shots range from a high angle in soft winter light to an extreme wide view framed by gold.](docs/images/film-dna-grid-en.webp)
 
-<p align="center"><sub>One woman, eight ways to film the wait. The original AI portrait is in the center.</sub></p>
+<p align="center"><sub>One scene, eight ways to frame it. The center image is the AI-generated baseline.</sub></p>
 
 ## Quick start
 
 ```text
-Use $film-dna to recreate the README grid. She waits, chin in hand. Keep the original in the center and give each of the eight films its own setting and lighting.
+Use $film-dna to make a 3×3 grid of a woman sitting alone by a restaurant window, looking out. Keep the original in the center. Vary framing, distance and light.
 ```
 
 ## 20 supported directors
@@ -43,6 +43,6 @@ Use $film-dna to recreate the README grid. She waits, chin in hand. Keep the ori
 
 ## Pull requests welcome
 
-Add a director, refine a palette or fix a translation. For a new look, follow the [existing cards](skills/film-dna/references/cards.md) and describe the setting and light. Include a color-only version for people who want to keep their original shot.
+Add a director, refine a palette or fix a translation. For a new look, follow the [existing cards](skills/film-dna/references/cards.md) and describe the framing, shot size and light. Include a color-only version for people who want to keep their original shot.
 
 [Open a pull request](https://github.com/enterpriseanalysis/film-dna/compare) · [Suggest a film](https://github.com/enterpriseanalysis/film-dna/issues/new)

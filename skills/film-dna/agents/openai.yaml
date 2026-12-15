@@ -1,4 +1,4 @@
 interface:
-  display_name: "FilmDNA · 电影大师风格"
-  short_description: "用 20 部电影的配色思路，把一句戏写成能直接出图的镜头提示词"
-  default_prompt: "用 $film-dna 给同一场咖啡店等人的戏写三版光色提示词，保持人物和机位不变。"
+  display_name: "FilmDNA · 电影镜头设计"
+  short_description: "为同一场戏设计不同的空间、机位与光影，生成电影样片和九宫格"
+  default_prompt: "用 $film-dna 把「她独自坐在餐馆窗边，望向窗外」拍成电影九宫格，保持剧情和地点，改变构图、景别与光影。"

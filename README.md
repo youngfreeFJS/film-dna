@@ -6,14 +6,14 @@
   <a href="https://github.com/enterpriseanalysis/film-dna/releases/latest/download/film-dna.zip">下载 Skill</a> · <a href="LICENSE">MIT</a> · <a href="README.en.md">English</a>
 </p>
 
-![同一个人等人的八种拍法。上排为《情书》《一一》《回归》，中排为《英雄》、原版、《霸王别姬》，下排为《三峡好人》《地球最后的夜晚》《阳光灿烂的日子》。](docs/images/film-dna-grid.webp)
+![一位女子独坐餐馆窗边。上排为《情书》《一一》《回归》，中排为《英雄》、原版、《霸王别姬》，下排为《三峡好人》《地球最后的夜晚》《阳光灿烂的日子》。](docs/images/film-dna-grid.webp)
 
-<p align="center"><sub>同一个人，同一场等待，八种拍法。中间是 AI 生成的原图。</sub></p>
+<p align="center"><sub>同一场戏，八种拍法。中间是 AI 生成的基准图。</sub></p>
 
 ## 复制到 Codex
 
 ```text
-用 $film-dna 把「她托腮等人」拍成电影九宫格，中间放原图，周围用 8 部电影各自的场景和光影。
+用 $film-dna 把「她独自坐在餐馆窗边，望向窗外」拍成电影九宫格。原版居中，八个镜头各自设计构图、景别和光影。
 ```
 
 ## 支持的 20 位导演
@@ -43,6 +43,6 @@
 
 ## 欢迎 PR
 
-想加一位导演、改一组配色，或修正翻译？欢迎直接[提交 PR](https://github.com/enterpriseanalysis/film-dna/compare)。新增风格时，参考[现有配色卡](skills/film-dna/references/cards.md)，写清场景和光线，再附一版只调色的提示词。
+想加一位导演、改一组配色，或修正翻译？欢迎直接[提交 PR](https://github.com/enterpriseanalysis/film-dna/compare)。新增风格时，参考[现有配色卡](skills/film-dna/references/cards.md)，写清构图、景别和光线，再附一版只调色的提示词。
 
 有想看的电影，也可以[提个 Issue](https://github.com/enterpriseanalysis/film-dna/issues/new)。

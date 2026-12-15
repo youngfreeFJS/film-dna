@@ -41,12 +41,30 @@ class TestCards(unittest.TestCase):
         self.assertEqual([x["id"] for x in index], [f"{i:02}" for i in range(1, 21)])
         self.assertEqual(len({x["group"] for x in index}), 5)
         self.assertEqual(len({x["director"] for x in index}), 20)
-        for path in ["LICENSE", "SKILL.md", "agents/openai.yaml", "references/words.md"]:
+        for path in [
+            "LICENSE",
+            "SKILL.md",
+            "agents/openai.yaml",
+            "references/words.md",
+            "references/comparisons.md",
+        ]:
             self.assertTrue((self.skill / path).is_file())
 
     def test_selection(self):
         result = self.call("show", "岩井俊二", "《一一》", "4", "阿莫多瓦")
         self.assertEqual([x["id"] for x in result], ["11", "12", "04", "04"])
+
+    def test_english_names_round_trip(self):
+        ids = [row["id"] for row in self.call("list")]
+        cards = self.call("show", *ids)
+        for field in ("director_en", "film_en"):
+            self.assertEqual(
+                cards, self.call("show", *[c[field].lower() for c in cards])
+            )
+        rows = self.call("grid", "--lang", "en", "--scene", "Empty library.")
+        self.assertEqual(rows[4]["role"], "baseline")
+        self.assertEqual(rows[3]["film_en"], "Hero")
+        self.assertTrue(all(r["prompt"].startswith("Empty library.") for r in rows))
 
     def test_mainland_director_and_title_lookups(self):
         names = ["张艺谋", "陈凯歌", "姜文", "贾樟柯", "毕赣"]
@@ -93,22 +111,84 @@ class TestCards(unittest.TestCase):
                 self.assertNotIn(card["motion_" + lang], prompt)
             single = self.call("prompt", "11", *args, "--grade-only")[0]
             self.assertEqual(single, rows[10])
-            self.assertIn(cards[10][lang], self.call("prompt", "11", *args)[0]["prompt"])
+            self.assertIn(
+                cards[10][lang], self.call("prompt", "11", *args)[0]["prompt"]
+            )
 
-    def test_scene_direction_is_distinct_from_grading(self):
-        for lang, scene, grove, mirror, gold in [
-            ("zh", "她托腮等人", "胡杨林", "妆镜", "旧金"),
-            ("en", "She waits", "poplars", "mirror", "antique gold"),
+    def test_new_locations_do_not_inherit_example_sets(self):
+        ids = [row["id"] for row in self.call("list")]
+        for lang, scene, foreign in [
+            (
+                "zh",
+                "深夜，她独自站在空无一人的地铁站台等末班车。",
+                "胡杨林|妆镜|餐馆|古亭|戏服|旦角|窗外|咖啡|白天|阳光|树叶|毛衣",
+            ),
+            (
+                "en",
+                "An empty underground parking garage at night.",
+                r"(?i)poplars|mirror|restaurant|pavilion|costume|opera|window|cafe|daylight|sunlight|sweater|woman",
+            ),
         ]:
+            rows = self.call(
+                "prompt", *ids, "--scene", scene, "--lang", lang, "--motion"
+            )
+            for row in rows:
+                with self.subTest(card=row["id"], lang=lang):
+                    self.assertTrue(row["prompt"].startswith(scene))
+                    self.assertNotRegex(row["prompt"], foreign)
+
+    def test_camera_and_lighting_are_independent(self):
+        for lang, scene in [("zh", "空仓库。"), ("en", "An empty warehouse.")]:
+            cards = self.call("show", "16", "17")
             args = ["prompt", "16", "17", "--scene", scene, "--lang", lang]
-            hero, farewell = self.call(*args)
-            self.assertIn(grove, hero["prompt"])
-            self.assertIn(mirror, farewell["prompt"])
-            hero, farewell = self.call(*args, "--grade-only")
-            self.assertNotIn(grove, hero["prompt"])
-            self.assertNotIn(mirror, farewell["prompt"])
-            self.assertIn(gold, farewell["prompt"])
-        self.call("prompt", "16", "--scene", "窗边", "--grade-only", "--motion", ok=False)
+            free = self.call(*args)
+            fixed = self.call(*args, "--fixed-frame")
+            graded = self.call(*args, "--grade-only")
+            self.assertNotEqual(cards[0]["scale"], cards[1]["scale"])
+            for i, card in enumerate(cards):
+                framing = card["frame_" + lang]
+                self.assertIn(framing, free[i]["prompt"])
+                self.assertNotIn(framing, fixed[i]["prompt"])
+                self.assertIn(card[lang], fixed[i]["prompt"])
+                self.assertNotIn(card[lang], graded[i]["prompt"])
+                self.assertNotIn(framing, graded[i]["prompt"])
+                self.assertIn(card["grade_" + lang], graded[i]["prompt"])
+        self.call(
+            "prompt", "16", "--scene", "窗边", "--grade-only", "--motion", ok=False
+        )
+        self.call(
+            "prompt", "16", "--scene", "窗边", "--fixed-frame", "--motion", ok=False
+        )
+
+    def test_grid_preserves_scene_and_center(self):
+        scene = "她独自坐在餐馆窗边，望向窗外。"
+        rows = self.call("grid", "--scene", scene)
+        self.assertEqual([r["position"] for r in rows], list(range(1, 10)))
+        self.assertEqual(
+            [r["id"] for r in rows],
+            ["11", "12", "04", "16", None, "17", "19", "20", "18"],
+        )
+        self.assertTrue(all(r["prompt"].startswith(scene) for r in rows))
+        cards = self.call("show", *[r["id"] for r in rows if r["id"]])
+        self.assertGreaterEqual(len({c["scale"] for c in cards}), 4)
+        self.assertEqual(len({c["frame_zh"] for c in cards}), 8)
+        for card in cards:
+            self.assertNotIn(card["zh"], rows[4]["prompt"])
+        self.assertNotIn("托腮", "".join(r["prompt"] for r in rows))
+
+    def test_custom_grid_and_errors(self):
+        ids = ["20", "09", "01", "12", "11", "03", "17", "14"]
+        args = ["--scene", "Empty library.", "--lang", "en"]
+        grid = self.call("grid", *ids, *args, "--grade-only")
+        self.assertEqual([r["id"] for r in grid if r["id"]], ids)
+        self.assertEqual(grid[4]["role"], "original")
+        self.assertIn("unchanged", grid[4]["prompt"])
+        self.assertEqual(
+            [r["prompt"] for r in grid if r["id"]],
+            [r["prompt"] for r in self.call("prompt", *ids, *args, "--grade-only")],
+        )
+        self.call("grid", *ids[:-1], *args, ok=False)
+        self.call("grid", *ids[:-1], "毕赣", *args, ok=False)
 
     def test_failure_is_atomic(self):
         self.assertIn("未找到", self.call("show", "11", "99", ok=False))
